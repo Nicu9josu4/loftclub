@@ -19,7 +19,7 @@ const stats = [
         <h2>{{ t('about.title') }}</h2>
         <p>{{ t('about.desc') }}</p>
         <dl>
-          <div v-for="s in stats" :key="s.k"><dd>{{ s.v }}</dd><dt>{{ t(s.k) }}</dt></div>
+          <div v-for="s in stats" :key="s.k"><dd class="text-metal">{{ s.v }}</dd><dt>{{ t(s.k) }}</dt></div>
         </dl>
         <RouterLink :to="{ path: '/', hash: '#contact' }" class="btn btn--ghost">{{ t('about.meet') }} →</RouterLink>
       </div>

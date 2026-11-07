@@ -31,7 +31,7 @@ const stats = [
   <div class="stats">
     <div class="container stats__grid">
       <div v-for="s in stats" :key="s.key" class="stat">
-        <strong>{{ s.value ?? t(s.valueKey) }}</strong>
+        <strong class="text-metal">{{ s.value ?? t(s.valueKey) }}</strong>
         <span>{{ t(s.key) }}</span>
       </div>
     </div>

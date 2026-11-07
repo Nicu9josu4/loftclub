@@ -22,7 +22,7 @@ const packages = [
           <span v-if="p.featured" class="badge">{{ t('pricing.most') }}</span>
           <h3>{{ t(`pkg.${p.id}.name`) }}</h3>
           <small>{{ t(`pkg.${p.id}.unit`) }}</small>
-          <strong>{{ t(`pkg.${p.id}.f1`) }}</strong>
+          <strong class="text-metal">{{ t(`pkg.${p.id}.f1`) }}</strong>
           <ul>
             <li v-for="n in p.features - 1" :key="n">{{ t(`pkg.${p.id}.f${n + 1}`) }}</li>
           </ul>
@@ -40,7 +40,7 @@ const packages = [
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .plan { position: relative; padding: 36px 28px; display: flex; flex-direction: column; gap: 12px; }
 .plan.featured { border-color: var(--accent-text); box-shadow: var(--shadow-luxe); }
-.badge { position: absolute; top: -12px; left: 28px; background: var(--accent); color: var(--on-accent); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; }
+.badge { position: absolute; top: -12px; left: 28px; background: var(--gradient-accent); color: var(--on-accent); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; }
 .plan h3 { font-size: 2rem; }
 .plan small { color: var(--muted-foreground); letter-spacing: .1em; }
 .plan strong { font-family: var(--font-serif); font-size: 2.6rem; font-weight: 500; color: var(--accent-text); }

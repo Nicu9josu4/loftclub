@@ -64,7 +64,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 <style scoped>
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
 .filters button { padding: 8px 18px; border: 1px solid var(--border); border-radius: 999px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted-foreground); }
-.filters button.active, .filters button:hover { border-color: var(--accent-text); color: var(--accent-text); }
+.filters button:hover { border-color: var(--accent-text); color: var(--foreground); }
+.filters button.active { background: var(--gradient-accent); border-color: transparent; color: var(--on-accent); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25); }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .tile { overflow: hidden; border-radius: calc(var(--radius) * 2); aspect-ratio: 3 / 4; padding: 0; }
 .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }

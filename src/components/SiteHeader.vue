@@ -59,7 +59,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
   border-bottom: 1px solid transparent;
 }
 .header.is-scrolled {
-  background: rgb(28 30 33 / .85); backdrop-filter: blur(14px);
+  background: rgb(22 23 26 / .78); backdrop-filter: blur(14px);
   border-bottom-color: var(--border);
 }
 .header__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
@@ -70,7 +70,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 .header__actions { display: flex; align-items: center; gap: 16px; }
 .lang { display: flex; border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
 .lang button { padding: 4px 10px; border-radius: 999px; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted-foreground); }
-.lang button.active { background: var(--accent); color: var(--on-accent); }
+.lang button.active { background: var(--gradient-accent); color: var(--on-accent); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25); }
 .header__cta { padding: 10px 20px; }
 .burger { display: none; width: 40px; height: 40px; flex-direction: column; justify-content: center; gap: 6px; padding: 10px; }
 .burger span { height: 1px; background: var(--foreground); }

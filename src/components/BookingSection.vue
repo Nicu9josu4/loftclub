@@ -31,7 +31,7 @@ function loadCal() {
     calLink: site.calLink,
     config: { layout: 'month_view', theme: 'dark' }
   })
-  window.Cal.ns[NS]('ui', { theme: 'dark', layout: 'month_view', cssVarsPerTheme: { dark: { 'cal-brand': '#36568a' } } })
+  window.Cal.ns[NS]('ui', { theme: 'dark', layout: 'month_view', cssVarsPerTheme: { dark: { 'cal-brand': '#60646b' } } })
 }
 
 onMounted(loadCal)

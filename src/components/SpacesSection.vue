@@ -37,9 +37,9 @@ const space = computed(() => spaces.find((s) => s.id === active.value))
             <span class="eyebrow">{{ t(`space.${space.id}.tagline`) }}</span>
             <h3>{{ t(`space.${space.id}.name`) }}</h3>
             <dl class="space__metrics">
-              <div><dt>{{ t('spaces.floor') }}</dt><dd>{{ space.area }} m²</dd></div>
-              <div><dt>{{ t('spaces.seated') }}</dt><dd>{{ space.seated }}</dd></div>
-              <div><dt>{{ t('spaces.standing') }}</dt><dd>{{ space.standing }}</dd></div>
+              <div><dt>{{ t('spaces.floor') }}</dt><dd class="text-metal">{{ space.area }} m²</dd></div>
+              <div><dt>{{ t('spaces.seated') }}</dt><dd class="text-metal">{{ space.seated }}</dd></div>
+              <div><dt>{{ t('spaces.standing') }}</dt><dd class="text-metal">{{ space.standing }}</dd></div>
             </dl>
             <ul>
               <li v-for="n in 4" :key="n">{{ t(`space.${space.id}.f${n}`) }}</li>
@@ -55,7 +55,7 @@ const space = computed(() => spaces.find((s) => s.id === active.value))
 <style scoped>
 .tabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--border); border-radius: 999px; margin-bottom: 32px; }
 .tabs button { padding: 10px 22px; border-radius: 999px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted-foreground); }
-.tabs button.active { background: var(--accent); color: var(--on-accent); }
+.tabs button.active { background: var(--gradient-accent); color: var(--on-accent); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25); }
 .space { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; box-shadow: var(--shadow-luxe); }
 .space img { width: 100%; height: 100%; max-height: 640px; object-fit: cover; }
 .space__body { padding: clamp(28px, 5vw, 56px); display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
