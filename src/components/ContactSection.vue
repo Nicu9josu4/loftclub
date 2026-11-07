@@ -86,7 +86,7 @@ async function submit() {
 
 <style scoped>
 .contact { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
-.contact h2 { font-size: clamp(2rem, 3.8vw, 3rem); margin: 16px 0; }
+.contact h2 { font-size: clamp(2.3rem, 4.4vw, 3.5rem); margin: 16px 0; }
 .contact > div > p { color: var(--muted-foreground); }
 .channels { list-style: none; display: grid; gap: 14px; margin-top: 32px; }
 .channels a:hover { color: var(--accent-text); }

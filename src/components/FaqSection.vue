@@ -31,7 +31,7 @@ const open = ref(1)
 <style scoped>
 .faq { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 6vw, 80px); }
 .item { border-bottom: 1px solid var(--border); }
-.item button { width: 100%; display: flex; justify-content: space-between; gap: 24px; padding: 24px 0; text-align: left; font-family: var(--font-display); font-size: 1.15rem; font-weight: 500; }
+.item button { width: 100%; display: flex; justify-content: space-between; gap: 24px; padding: 24px 0; text-align: left; font-family: var(--font-display); font-size: 1.35rem; font-weight: 400; }
 .sign { color: var(--accent-text); }
 .answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
 .answer p { overflow: hidden; color: var(--muted-foreground); }

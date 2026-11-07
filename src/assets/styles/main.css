@@ -2,7 +2,8 @@
    Loft Club design tokens — from the Loft Club Brandbook
    Primary:   Charcoal Black #171717 · Warm Ivory #F7F4EE · Pure White #FFFFFF
    Secondary: Champagne Gold #C4A77D (accent) · Deep Taupe #6E6257 · Terracotta #A85F4B
-   Typeface:  DM Sans (Manrope fills in Cyrillic glyphs, which DM Sans lacks)
+   Typefaces: Times New Roman for display text (headings, numbers, quotes) — Tinos,
+              its metric-identical twin, stands in on Android/Linux; Manrope for everything else
 
    Dark is the default theme; [data-theme="light"] on <html> switches to light.
    `.on-dark` forces the dark tokens locally (header/hero over the photo).
@@ -55,8 +56,8 @@
 
 :root {
   --radius: 4px;
-  --font-sans: "DM Sans", "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "DM Sans", "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Times New Roman", "Tinos", Times, "Liberation Serif", serif;
   --container: 1240px;
   --header-h: 76px;
 }
@@ -116,8 +117,8 @@ img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 
-/* Headings: DM Sans, light and tight (as in the brand book); soft ivory/charcoal fade */
-h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.08; letter-spacing: -.025em; }
+/* Headings: Times New Roman, classic and elegant; soft ivory/charcoal fade */
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.04; letter-spacing: -.012em; }
 h1, h2 {
   background: var(--gradient-heading);
   -webkit-background-clip: text; background-clip: text;
@@ -126,7 +127,7 @@ h1, h2 {
 /* Italic accents and key numbers: Champagne Gold shine */
 em, .text-metal {
   font-style: italic;
-  font-weight: 300;
+  font-weight: 400;
   background: var(--gradient-metal);
   background-size: 200% 100%;
   -webkit-background-clip: text; background-clip: text;
@@ -153,7 +154,7 @@ em, .text-metal {
 .eyebrow::before { content: ""; width: 40px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
 .section-head--center .eyebrow::after { content: ""; width: 40px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
 .section-head { max-width: 660px; margin-bottom: 52px; }
-.section-head h2 { font-size: clamp(2rem, 4.2vw, 3.3rem); margin: 18px 0; }
+.section-head h2 { font-size: clamp(2.3rem, 4.8vw, 3.8rem); margin: 18px 0; }
 .section-head p { color: var(--muted-foreground); font-size: 1.05rem; }
 .section-head--center { margin-inline: auto; text-align: center; }
 .section-head--center .eyebrow { justify-content: center; }

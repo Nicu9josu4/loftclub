@@ -31,7 +31,7 @@ const reviews = Array.from({ length: 9 }, (_, i) => i + 1)
 .wall { columns: 3 300px; column-gap: 20px; }
 .review { break-inside: avoid; margin-bottom: 20px; padding: 28px; display: grid; gap: 16px; }
 .stars { color: var(--accent-text); letter-spacing: 4px; font-size: 13px; }
-blockquote { font-family: var(--font-display); font-size: 1.08rem; font-weight: 300; line-height: 1.55; }
+blockquote { font-family: var(--font-display); font-size: 1.25rem; font-style: italic; line-height: 1.45; }
 figcaption { display: grid; gap: 2px; }
 figcaption span { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted-foreground); }
 </style>

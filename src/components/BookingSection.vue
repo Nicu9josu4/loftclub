@@ -83,6 +83,6 @@ watch(theme, () => window.Cal?.ns?.[NS]?.('ui', calUi()))
 .live { color: var(--live); }
 .cal__frame { width: 100%; min-height: 600px; max-height: 760px; overflow: auto; }
 .vip { margin-top: 24px; padding: 32px; display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-.vip p { margin-top: 12px; max-width: 520px; font-family: var(--font-display); font-size: 1.25rem; font-weight: 300; line-height: 1.4; }
+.vip p { margin-top: 12px; max-width: 520px; font-family: var(--font-display); font-size: 1.5rem; font-weight: 400; line-height: 1.3; }
 .vip__actions { display: flex; flex-wrap: wrap; gap: 12px; }
 </style>

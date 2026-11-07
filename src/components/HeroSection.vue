@@ -52,7 +52,7 @@ const stats = [
   background: linear-gradient(90deg, rgb(23 23 23 / .9) 0%, rgb(23 23 23 / .55) 55%, rgb(23 23 23 / .25));
 }
 .hero__content { position: relative; padding-top: calc(var(--header-h) + 48px); padding-bottom: 80px; max-width: var(--container); }
-.hero h1 { font-size: clamp(2.5rem, 6.2vw, 5.2rem); max-width: 15ch; margin: 24px 0; }
+.hero h1 { font-size: clamp(2.9rem, 7vw, 6rem); max-width: 14ch; margin: 24px 0; }
 .hero p { max-width: 520px; color: var(--muted-foreground); font-size: 1.05rem; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
 
@@ -60,7 +60,7 @@ const stats = [
 .stats__grid { display: grid; grid-template-columns: repeat(4, 1fr); }
 .stat { padding: 32px 16px; text-align: center; border-left: 1px solid var(--border); }
 .stat:first-child { border-left: 0; }
-.stat strong { display: block; font-family: var(--font-display); font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 400; color: var(--accent-text); line-height: 1.1; }
+.stat strong { display: block; font-family: var(--font-display); font-size: clamp(2.1rem, 3.8vw, 3rem); font-weight: 400; color: var(--accent-text); line-height: 1.1; }
 .stat span { font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: var(--muted-foreground); }
 @media (max-width: 720px) {
   .stats__grid { grid-template-columns: repeat(2, 1fr); }

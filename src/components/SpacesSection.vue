@@ -59,10 +59,10 @@ const space = computed(() => spaces.find((s) => s.id === active.value))
 .space { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; box-shadow: var(--shadow-luxe); }
 .space img { width: 100%; height: 100%; max-height: 640px; object-fit: cover; }
 .space__body { padding: clamp(28px, 5vw, 56px); display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
-.space h3 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); }
+.space h3 { font-size: clamp(2.2rem, 3.6vw, 3rem); }
 .space__metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; padding-block: 20px; border-block: 1px solid var(--border); }
 .space__metrics dt { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted-foreground); }
-.space__metrics dd { font-family: var(--font-display); font-size: 1.7rem; color: var(--accent-text); }
+.space__metrics dd { font-family: var(--font-display); font-size: 2rem; color: var(--accent-text); }
 .space ul { list-style: none; display: grid; gap: 10px; }
 .space li { padding-left: 22px; position: relative; color: var(--muted-foreground); }
 .space li::before { content: "◆"; position: absolute; left: 0; color: var(--terracotta); font-size: 10px; top: 5px; }
