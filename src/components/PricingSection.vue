@@ -41,9 +41,9 @@ const packages = [
 .plan { position: relative; padding: 36px 28px; display: flex; flex-direction: column; gap: 12px; }
 .plan.featured { border-color: var(--accent-text); box-shadow: var(--shadow-luxe); }
 .badge { position: absolute; top: -12px; left: 28px; background: var(--gradient-accent); color: var(--on-accent); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; }
-.plan h3 { font-size: 2rem; }
+.plan h3 { font-size: 1.6rem; }
 .plan small { color: var(--muted-foreground); letter-spacing: .1em; }
-.plan strong { font-family: var(--font-serif); font-size: 2.6rem; font-weight: 500; color: var(--accent-text); }
+.plan strong { font-family: var(--font-display); font-size: 2.2rem; font-weight: 400; color: var(--accent-text); }
 .plan ul { list-style: none; display: grid; gap: 8px; color: var(--muted-foreground); flex: 1; margin-bottom: 12px; }
 .plan li::before { content: "— "; color: var(--accent-text); }
 .note { text-align: center; color: var(--muted-foreground); margin-top: 32px; }

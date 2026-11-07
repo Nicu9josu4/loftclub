@@ -1,4 +1,4 @@
-# LoftClub — Apache config for cPanel / shared hosting (hoster.md, host.md, etc.)
+# Loft Club — Apache config for cPanel / shared hosting (hoster.md, host.md, etc.)
 # Copied into dist/ by Vite. Works in the domain root or in a sub-folder.
 
 Options -Indexes

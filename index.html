@@ -3,30 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LoftClub — Locație privată pentru evenimente în Chișinău</title>
-    <meta name="description" content="LoftClub — spațiu privat de 150 m² în centrul Chișinăului. Zile de naștere, cumetrii, aniversări, petreceri corporative și seri de cinema private." />
-    <meta name="theme-color" content="#16171a" />
+    <title>Loft Club — Locație privată pentru evenimente în Chișinău</title>
+    <meta name="description" content="Loft Club — spațiu privat de 150 m² în centrul Chișinăului. Zile de naștere, cumetrii, aniversări, petreceri corporative și seri de cinema private." />
+    <meta name="theme-color" content="#171717" />
     <script>
       // Apply the saved light/dark theme before first paint (dark is the default)
       try { if (localStorage.getItem('loftclub.theme') === 'light') document.documentElement.dataset.theme = 'light' } catch (e) {}
     </script>
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="LoftClub" />
-    <meta property="og:title" content="LoftClub — Evenimente private în Chișinău" />
+    <meta property="og:site_name" content="Loft Club" />
+    <meta property="og:title" content="Loft Club — Evenimente private în Chișinău" />
     <meta property="og:description" content="150 m² · 2 zone private · până la 50+ invitați. Rezervă: +373 68 886 345" />
-    <meta property="og:image" content="/favicon.png" />
+    <meta property="og:image" content="https://loftclub.md/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Brand typeface DM Sans; Manrope only supplies Cyrillic glyphs (DM Sans has none) -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "EventVenue",
-        "name": "LoftClub",
+        "name": "Loft Club",
+        "logo": "https://loftclub.md/favicon.png",
+        "image": "https://loftclub.md/og-image.png",
         "url": "https://loftclub.md",
         "telephone": "+37368886345",
         "email": "events@loftclub.md",

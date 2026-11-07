@@ -22,7 +22,7 @@ const { t } = useI18n()
 
 <style scoped>
 .cinema { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
-.cinema h2 { font-size: clamp(2.4rem, 5vw, 4rem); margin: 16px 0; }
+.cinema h2 { font-size: clamp(2rem, 4.2vw, 3.3rem); margin: 16px 0; }
 .cinema p { color: var(--muted-foreground); margin-bottom: 32px; max-width: 520px; }
 .cinema img { border-radius: calc(var(--radius) * 3); aspect-ratio: 4 / 5; object-fit: cover; width: 100%; box-shadow: var(--shadow-luxe); }
 @media (max-width: 800px) { .cinema { grid-template-columns: 1fr; } }

@@ -1,6 +1,6 @@
 // Central business data — edit here, every component reads from this file.
 export const site = {
-  name: 'LoftClub',
+  name: 'Loft Club',
   domain: 'loftclub.md',
   phone: '+373 68 886 345',
   phoneHref: 'tel:+37368886345',

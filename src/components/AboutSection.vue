@@ -13,7 +13,7 @@ const stats = [
 <template>
   <section id="about" class="section">
     <div class="container about">
-      <img :src="img" alt="LoftClub" loading="lazy" class="reveal" />
+      <img :src="img" alt="Loft Club" loading="lazy" class="reveal" />
       <div class="reveal">
         <span class="eyebrow">{{ t('about.eyebrow') }}</span>
         <h2>{{ t('about.title') }}</h2>
@@ -30,10 +30,10 @@ const stats = [
 <style scoped>
 .about { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
 .about img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: calc(var(--radius) * 3); }
-.about h2 { font-size: clamp(2.4rem, 4.5vw, 3.6rem); margin: 16px 0 24px; }
+.about h2 { font-size: clamp(2rem, 3.8vw, 3rem); margin: 16px 0 24px; }
 .about p { color: var(--muted-foreground); font-size: 1.05rem; }
 dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 32px 0; padding-top: 32px; border-top: 1px solid var(--border); }
-dd { font-family: var(--font-serif); font-size: 2.6rem; color: var(--accent-text); line-height: 1; }
+dd { font-family: var(--font-display); font-size: 2.2rem; color: var(--accent-text); line-height: 1; }
 dt { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted-foreground); margin-top: 6px; }
 @media (max-width: 860px) { .about { grid-template-columns: 1fr; } }
 </style>

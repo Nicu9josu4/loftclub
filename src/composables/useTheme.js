@@ -3,7 +3,7 @@ import { ref, watch } from 'vue'
 // Site theme: 'dark' (default) or 'light'. The choice is remembered per visitor.
 // index.html applies the saved value before Vue loads, so there is no flash.
 const STORAGE_KEY = 'loftclub.theme'
-const META_COLORS = { dark: '#16171a', light: '#f4f5f7' }
+const META_COLORS = { dark: '#171717', light: '#f7f4ee' }
 
 function initialTheme() {
   try {

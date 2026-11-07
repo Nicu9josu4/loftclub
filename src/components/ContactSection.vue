@@ -35,7 +35,7 @@ async function submit() {
     status.value = 'ok'
   } catch {
     status.value = 'error'
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent('LoftClub — ' + t('event.' + form.event))}&body=${encodeURIComponent(summary())}`
+    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent('Loft Club — ' + t('event.' + form.event))}&body=${encodeURIComponent(summary())}`
   }
 }
 </script>
@@ -86,7 +86,7 @@ async function submit() {
 
 <style scoped>
 .contact { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
-.contact h2 { font-size: clamp(2.4rem, 4.5vw, 3.6rem); margin: 16px 0; }
+.contact h2 { font-size: clamp(2rem, 3.8vw, 3rem); margin: 16px 0; }
 .contact > div > p { color: var(--muted-foreground); }
 .channels { list-style: none; display: grid; gap: 14px; margin-top: 32px; }
 .channels a:hover { color: var(--accent-text); }

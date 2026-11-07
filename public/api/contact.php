@@ -1,5 +1,5 @@
 <?php
-// LoftClub contact form handler for PHP shared hosting (cPanel).
+// Loft Club contact form handler for PHP shared hosting (cPanel).
 // Receives JSON from ContactSection.vue and sends an e-mail via mail().
 // Set TO_EMAIL to the inbox that should receive requests. FROM_EMAIL should be
 // an address on your own domain, otherwise many hosts reject or spam-flag mail.
@@ -49,10 +49,10 @@ if ($name === '' || $phone === '' || !preg_match('/^[0-9+()\s-]{6,}$/', $phone))
 }
 
 $name = str_replace("\n", ' ', $name);
-$subject = '=?UTF-8?B?' . base64_encode("LoftClub: $event — $name") . '?=';
+$subject = '=?UTF-8?B?' . base64_encode("Loft Club: $event — $name") . '?=';
 $body = "Nume: $name\nTelefon: $phone\nEveniment: $event\nData: $date\nInvitați: $guests\nZona: $zone\n\n$message\n\n— " . date('Y-m-d H:i') . ' · ' . ($_SERVER['REMOTE_ADDR'] ?? '');
 $headers = implode("\r\n", [
-    'From: LoftClub <' . FROM_EMAIL . '>',
+    'From: Loft Club <' . FROM_EMAIL . '>',
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
 ]);

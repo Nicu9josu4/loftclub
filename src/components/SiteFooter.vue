@@ -1,7 +1,7 @@
 <script setup>
 import { useI18n } from '@/i18n'
 import { site } from '@/config/site'
-import logo from '@/assets/images/logo.png'
+import BrandLogo from '@/components/BrandLogo.vue'
 
 const { t } = useI18n()
 const year = new Date().getFullYear()
@@ -12,7 +12,7 @@ const links = ['spaces', 'gallery', 'faq', 'about']
   <footer class="footer">
     <div class="container footer__grid">
       <div>
-        <div class="brand"><img :src="logo" alt="" width="40" height="40" /> {{ site.name }}</div>
+        <div class="brand"><BrandLogo variant="full" :height="120" /></div>
         <p>{{ t('foot.tagline') }}</p>
         <div class="social">
           <a :href="site.social.instagram" target="_blank" rel="noopener">Instagram</a>
@@ -49,9 +49,8 @@ const links = ['spaces', 'gallery', 'faq', 'about']
 .footer__grid > div { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 .footer p, .footer a { color: var(--muted-foreground); font-size: 14px; }
 .footer a:hover { color: var(--accent-text); }
-.footer .btn { color: var(--on-accent); }
-.brand { display: flex; align-items: center; gap: 12px; font-family: var(--font-serif); font-size: 1.6rem; }
-.brand img { border-radius: 6px; }
+.footer .btn { color: var(--on-accent); white-space: nowrap; padding: 14px 20px; letter-spacing: .08em; }
+.brand { color: var(--logo-color); margin-bottom: 8px; }
 h4 { font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: var(--accent-text); font-weight: 600; }
 .social { display: flex; gap: 16px; }
 .footer__bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 56px; padding-block: 24px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted-foreground); }

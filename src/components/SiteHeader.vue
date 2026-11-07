@@ -4,7 +4,7 @@ import { useRoute } from 'vue-router'
 import { useI18n } from '@/i18n'
 import { useTheme } from '@/composables/useTheme'
 import { site } from '@/config/site'
-import logo from '@/assets/images/logo.png'
+import BrandLogo from '@/components/BrandLogo.vue'
 
 const { t, locale, locales } = useI18n()
 const { theme, toggle } = useTheme()
@@ -31,9 +31,9 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 <template>
   <header class="header" :class="{ 'is-scrolled': solid, 'on-dark': !solid }">
     <div class="container header__inner">
-      <RouterLink :to="{ path: '/', hash: '#top' }" class="brand" @click="open = false">
-        <img :src="logo" alt="" width="36" height="36" />
-        <span>{{ site.name }}</span>
+      <!-- Brand book: logomark on its own is an approved variant -->
+      <RouterLink :to="{ path: '/', hash: '#top' }" class="brand" :aria-label="site.name" @click="open = false">
+        <BrandLogo variant="mark" :height="40" />
       </RouterLink>
 
       <nav class="nav" :class="{ 'is-open': open }" aria-label="Main">
@@ -85,8 +85,8 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
   border-bottom-color: var(--border);
 }
 .header__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-serif); font-size: 1.4rem; }
-.brand img { border-radius: 6px; }
+.brand { display: flex; align-items: center; color: var(--logo-color); transition: opacity .2s; }
+.brand:hover { opacity: .85; }
 .nav { display: flex; gap: 32px; font-size: 14px; color: var(--muted-foreground); }
 .nav a:hover { color: var(--accent-text); }
 .header__actions { display: flex; align-items: center; gap: 16px; }
