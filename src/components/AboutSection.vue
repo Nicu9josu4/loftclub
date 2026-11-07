@@ -21,7 +21,7 @@ const stats = [
         <dl>
           <div v-for="s in stats" :key="s.k"><dd class="text-metal">{{ s.v }}</dd><dt>{{ t(s.k) }}</dt></div>
         </dl>
-        <RouterLink :to="{ path: '/', hash: '#contact' }" class="btn btn--ghost">{{ t('about.meet') }} →</RouterLink>
+        <RouterLink :to="$lp('#contact')" class="btn btn--ghost">{{ t('about.meet') }} →</RouterLink>
       </div>
     </div>
   </section>

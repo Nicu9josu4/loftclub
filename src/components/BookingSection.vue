@@ -70,7 +70,7 @@ watch(theme, () => window.Cal?.ns?.[NS]?.('ui', calUi()))
         </div>
         <div class="vip__actions">
           <a :href="site.phoneHref" class="btn btn--primary">☎ {{ site.phone }}</a>
-          <RouterLink :to="{ path: '/', hash: '#contact' }" class="btn btn--ghost">{{ t('vip.request') }}</RouterLink>
+          <RouterLink :to="$lp('#contact')" class="btn btn--ghost">{{ t('vip.request') }}</RouterLink>
         </div>
       </div>
     </div>

@@ -2,6 +2,9 @@
 export const site = {
   name: 'Loft Club',
   domain: 'loftclub.md',
+  // Public address of the live site — used for sitemap.xml, canonical/hreflang links
+  // and share previews. Override at build time with SITE_URL=https://… if needed.
+  url: 'https://loftclub.md',
   phone: '+373 68 886 345',
   phoneHref: 'tel:+37368886345',
   email: 'events@loftclub.md',
@@ -16,5 +19,21 @@ export const site = {
   calLink: 'iojo-ucexe7',
   // Pricing was present in the Lovable source but hidden on the live site.
   // Set to true once the prices are confirmed.
-  showPricing: false
+  showPricing: false,
+
+  // Search engines — paste only the code (the `content` value) each service gives you.
+  //   Google Search Console → Add property → "HTML tag" method
+  //   Yandex Webmaster      → Add site     → "Meta tag" method
+  verification: {
+    google: '',
+    yandex: ''
+  },
+  // Local-business details for Google/Yandex structured data. Empty values are
+  // simply left out — fill in only what is confirmed.
+  seo: {
+    postalCode: '',      // e.g. 'MD-2001'
+    geo: null,           // e.g. { lat: 47.02, lng: 28.83 } — right-click the place in Google Maps to copy
+    priceRange: '',      // e.g. '3000–3500 MDL'
+    openingHours: []     // e.g. ['Mo-Su 10:00-23:00']
+  }
 }

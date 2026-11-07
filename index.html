@@ -3,8 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Loft Club — Locație privată pentru evenimente în Chișinău</title>
-    <meta name="description" content="Loft Club — spațiu privat de 150 m² în centrul Chișinăului. Zile de naștere, cumetrii, aniversări, petreceri corporative și seri de cinema private." />
+    <!-- Title, description, social tags, canonical/hreflang links and structured data are
+         filled in per language by scripts/prerender.mjs during `npm run build`. -->
+    <title>Loft Club — Sală pentru evenimente private în Chișinău</title>
+    <meta name="description" content="Loft Club — sală privată de 150 m² în centrul Chișinăului: zile de naștere, cumetrii, aniversări, petreceri și evenimente corporative. Tel: +373 68 886 345." />
     <meta name="theme-color" content="#171717" />
     <script>
       // Apply the saved light/dark theme before first paint (dark is the default)
@@ -12,44 +14,17 @@
     </script>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Loft Club" />
-    <meta property="og:title" content="Loft Club — Evenimente private în Chișinău" />
-    <meta property="og:description" content="150 m² · 2 zone private · până la 50+ invitați. Rezervă: +373 68 886 345" />
-    <meta property="og:image" content="https://loftclub.md/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <!--seo-head-->
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- Brand typeface DM Sans; Manrope only supplies Cyrillic glyphs (DM Sans has none) -->
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
-
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "EventVenue",
-        "name": "Loft Club",
-        "logo": "https://loftclub.md/favicon.png",
-        "image": "https://loftclub.md/og-image.png",
-        "url": "https://loftclub.md",
-        "telephone": "+37368886345",
-        "email": "events@loftclub.md",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Str. Cuza Vodă 30/1",
-          "addressLocality": "Chișinău",
-          "addressCountry": "MD"
-        },
-        "maximumAttendeeCapacity": 50,
-        "sameAs": ["https://www.instagram.com/loftclub.md/", "https://t.me/loftclubmd"]
-      }
-    </script>
+    <!-- Without JavaScript, show content that normally fades in on scroll -->
+    <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
   </head>
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
+    <div id="app"><!--app-html--></div>
+    <script type="module" src="/src/entry-client.js"></script>
   </body>
 </html>

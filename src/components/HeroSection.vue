@@ -23,8 +23,8 @@ const stats = [
       </h1>
       <p>{{ t('hero.sub') }}</p>
       <div class="hero__cta">
-        <RouterLink :to="{ path: '/', hash: '#booking' }" class="btn btn--primary">{{ t('cta.book') }} →</RouterLink>
-        <RouterLink :to="{ path: '/', hash: '#spaces' }" class="btn btn--ghost">▷ {{ t('cta.explore') }}</RouterLink>
+        <RouterLink :to="$lp('#booking')" class="btn btn--primary">{{ t('cta.book') }} →</RouterLink>
+        <RouterLink :to="$lp('#spaces')" class="btn btn--ghost">▷ {{ t('cta.explore') }}</RouterLink>
       </div>
     </div>
   </section>

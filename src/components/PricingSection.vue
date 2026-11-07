@@ -26,7 +26,7 @@ const packages = [
           <ul>
             <li v-for="n in p.features - 1" :key="n">{{ t(`pkg.${p.id}.f${n + 1}`) }}</li>
           </ul>
-          <RouterLink :to="{ path: '/', hash: '#booking' }" class="btn" :class="p.featured ? 'btn--primary' : 'btn--ghost'">
+          <RouterLink :to="$lp('#booking')" class="btn" :class="p.featured ? 'btn--primary' : 'btn--ghost'">
             {{ t('pricing.request') }}
           </RouterLink>
         </article>

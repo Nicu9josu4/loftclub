@@ -44,7 +44,7 @@ const space = computed(() => spaces.find((s) => s.id === active.value))
             <ul>
               <li v-for="n in 4" :key="n">{{ t(`space.${space.id}.f${n}`) }}</li>
             </ul>
-            <RouterLink :to="{ path: '/', hash: '#booking' }" class="btn btn--primary">{{ t('cta.book') }} →</RouterLink>
+            <RouterLink :to="$lp('#booking')" class="btn btn--primary">{{ t('cta.book') }} →</RouterLink>
           </div>
         </div>
       </Transition>

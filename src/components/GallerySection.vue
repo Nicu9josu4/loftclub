@@ -23,6 +23,8 @@ const filters = ['all', 'loft', 'panoramic', 'party', 'day']
 const filter = ref('all')
 const shown = computed(() => filter.value === 'all' ? photos : photos.filter((p) => p.tags.includes(filter.value)))
 const lightbox = ref(null)
+const mounted = ref(false)
+onMounted(() => { mounted.value = true })
 
 const onKey = (e) => { if (e.key === 'Escape') lightbox.value = null }
 onMounted(() => window.addEventListener('keydown', onKey))
@@ -50,7 +52,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
       </TransitionGroup>
     </div>
 
-    <Teleport to="body">
+    <!-- lightbox only exists in the browser (not in the pre-rendered HTML) -->
+    <Teleport v-if="mounted" to="body">
       <Transition name="grid">
         <div v-if="lightbox" class="lightbox" role="dialog" @click="lightbox = null">
           <img :src="lightbox" alt="" />

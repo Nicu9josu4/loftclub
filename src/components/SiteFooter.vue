@@ -27,7 +27,7 @@ const links = ['spaces', 'gallery', 'faq', 'about']
       </div>
       <div>
         <h4>{{ t('foot.explore') }}</h4>
-        <RouterLink v-for="l in links" :key="l" :to="{ path: '/', hash: '#' + l }">{{ t('nav.' + l) }}</RouterLink>
+        <RouterLink v-for="l in links" :key="l" :to="$lp('#' + l)">{{ t('nav.' + l) }}</RouterLink>
       </div>
       <div>
         <h4>{{ t('foot.ceo') }}</h4>

@@ -13,15 +13,20 @@ function initialTheme() {
   return 'dark'
 }
 
-export const theme = ref(initialTheme())
+const inBrowser = typeof window !== 'undefined'
 
-watch(theme, (val) => {
-  const root = document.documentElement
-  if (val === 'light') root.dataset.theme = 'light'
-  else delete root.dataset.theme
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', META_COLORS[val])
-  try { localStorage.setItem(STORAGE_KEY, val) } catch { /* ignore */ }
-}, { immediate: true })
+// Build-time pre-render has no browser: it always renders the default (dark)
+export const theme = ref(inBrowser ? initialTheme() : 'dark')
+
+if (inBrowser) {
+  watch(theme, (val) => {
+    const root = document.documentElement
+    if (val === 'light') root.dataset.theme = 'light'
+    else delete root.dataset.theme
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', META_COLORS[val])
+    try { localStorage.setItem(STORAGE_KEY, val) } catch { /* ignore */ }
+  }, { immediate: true })
+}
 
 export function useTheme() {
   const toggle = () => { theme.value = theme.value === 'dark' ? 'light' : 'dark' }

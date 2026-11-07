@@ -7,7 +7,7 @@ const { t } = useI18n()
   <section class="nf container">
     <span class="eyebrow">404</span>
     <h1>{{ t('notfound.title') }}</h1>
-    <RouterLink to="/" class="btn btn--primary">{{ t('notfound.back') }}</RouterLink>
+    <RouterLink :to="$lp()" class="btn btn--primary">{{ t('notfound.back') }}</RouterLink>
   </section>
 </template>
 

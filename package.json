@@ -3,10 +3,10 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "LoftClub — private event venue in Chișinău (loftclub.md)",
+  "description": "Loft Club — private event venue in Chișinău (loftclub.md)",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.js --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "deploy": "npm run build && node --env-file-if-exists=.env scripts/deploy-ftp.mjs",
     "deploy:only": "node --env-file-if-exists=.env scripts/deploy-ftp.mjs"

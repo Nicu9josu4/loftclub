@@ -13,7 +13,7 @@ const { t } = useI18n()
         <span class="eyebrow">{{ t('cinema.eyebrow') }}</span>
         <h2>{{ t('cinema.title') }}</h2>
         <p>{{ t('cinema.desc') }}</p>
-        <RouterLink :to="{ path: '/', hash: '#booking' }" class="btn btn--primary">{{ t('cta.book') }} →</RouterLink>
+        <RouterLink :to="$lp('#booking')" class="btn btn--primary">{{ t('cta.book') }} →</RouterLink>
       </div>
       <img :src="img" :alt="t('event.cinema')" loading="lazy" />
     </div>

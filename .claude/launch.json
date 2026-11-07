@@ -7,6 +7,12 @@
       "runtimeArgs": ["run", "dev"],
       "port": 5174,
       "autoPort": false
+    },
+    {
+      "name": "loftclub-preview",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "preview", "--", "--port", "4173", "--strictPort"],
+      "port": 4173
     }
   ]
 }

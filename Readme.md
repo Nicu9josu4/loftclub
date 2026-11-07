@@ -1,29 +1,43 @@
-# LoftClub — loftclub.md
+# Loft Club — loftclub.md
 
-Website for **LoftClub**, a private 150 m² event venue in Chișinău (Str. Cuza Vodă 30/1).
+Website for **Loft Club**, a private 150 m² event venue in Chișinău (Str. Cuza Vodă 30/1).
 Vue 3 + Vite, ported from the Lovable prototype (`bespoke-venue-pro.lovable.app`).
-Builds to plain static files, so it runs on any Moldovan shared host (cPanel/Apache).
+Builds to plain static, pre-rendered files, so it runs on any shared host (Plesk/cPanel/Apache).
 
-Business analysis (Instagram + Lovable prototype): [docs/ANALYSIS.md](docs/ANALYSIS.md)
+- Business analysis (Instagram + Lovable prototype): [docs/ANALYSIS.md](docs/ANALYSIS.md)
+- **Google / Yandex setup:** [docs/SEO.md](docs/SEO.md)
+
+## Pages
+
+| URL | Language |
+|---|---|
+| `/` | Romanian (default) |
+| `/ru/` | Russian |
+| `/en/` | English |
+
+`npm run build` pre-renders each language to real HTML and generates `sitemap.xml`,
+`robots.txt` and `404.html` (see `scripts/prerender.mjs`).
 
 ## Project structure
 
 ```
-├─ index.html                 # Vite entry, SEO meta + schema.org EventVenue
+├─ index.html                 # HTML template (SEO tags are filled in per language at build)
 ├─ public/                    # copied as-is into dist/
-│  ├─ .htaccess               # HTTPS, SPA routing, gzip, caching (Apache)
+│  ├─ .htaccess               # HTTPS, www→non-www, 404 page, gzip, caching (Apache)
 │  ├─ api/contact.php         # contact form → e-mail (PHP mail())
-│  ├─ favicon.png
-│  └─ robots.txt
+│  └─ favicon.png, apple-touch-icon.png, og-image.png
 ├─ src/
-│  ├─ main.js / App.vue
-│  ├─ router/index.js         # vue-router (history mode)
-│  ├─ config/site.js          # phone, e-mail, address, socials, Cal.com, flags
-│  ├─ i18n/                   # RO (default) + EN, flat keys from Lovable
-│  ├─ composables/useReveal.js
+│  ├─ entry-client.js         # browser start-up (hydrates the pre-rendered page)
+│  ├─ entry-server.js         # build-time renderer used by scripts/prerender.mjs
+│  ├─ app.js / App.vue
+│  ├─ router/index.js         # one route per language + 404
+│  ├─ config/site.js          # phone, e-mail, address, socials, Cal.com, SEO + verification codes
+│  ├─ i18n/                   # RO (default), RU, EN — flat keys
+│  ├─ composables/            # useReveal, useTheme
 │  ├─ assets/{images,styles}
 │  ├─ components/             # one file per page section
 │  └─ views/                  # HomeView, NotFoundView
+├─ scripts/prerender.mjs      # writes per-language HTML, sitemap.xml, robots.txt, 404.html
 ├─ scripts/deploy-ftp.mjs     # FTP/FTPS upload of dist/
 ├─ .github/workflows/deploy.yml
 └─ _legacy/                   # previous .NET template + AURA test page (safe to delete)
