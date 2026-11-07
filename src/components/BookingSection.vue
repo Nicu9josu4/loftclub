@@ -1,9 +1,16 @@
 <script setup>
-import { onMounted } from 'vue'
+import { onMounted, watch } from 'vue'
 import { useI18n } from '@/i18n'
+import { useTheme } from '@/composables/useTheme'
 import { site } from '@/config/site'
 
 const { t } = useI18n()
+const { theme } = useTheme()
+const calUi = () => ({
+  theme: theme.value,
+  layout: 'month_view',
+  cssVarsPerTheme: { dark: { 'cal-brand': '#60646b' }, light: { 'cal-brand': '#60646b' } }
+})
 const NS = 'loftclub-booking'
 
 // Official Cal.com inline embed (same calendar as the Lovable version).
@@ -29,12 +36,14 @@ function loadCal() {
   window.Cal.ns[NS]('inline', {
     elementOrSelector: '#cal-inline',
     calLink: site.calLink,
-    config: { layout: 'month_view', theme: 'dark' }
+    config: { layout: 'month_view', theme: theme.value }
   })
-  window.Cal.ns[NS]('ui', { theme: 'dark', layout: 'month_view', cssVarsPerTheme: { dark: { 'cal-brand': '#60646b' } } })
+  window.Cal.ns[NS]('ui', calUi())
 }
 
 onMounted(loadCal)
+// Follow the site's light/dark toggle
+watch(theme, () => window.Cal?.ns?.[NS]?.('ui', calUi()))
 </script>
 
 <template>
@@ -71,7 +80,7 @@ onMounted(loadCal)
 <style scoped>
 .cal { overflow: hidden; }
 .cal__bar { display: flex; justify-content: space-between; padding: 16px 24px; border-bottom: 1px solid var(--border); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted-foreground); }
-.live { color: oklch(75% .17 145); }
+.live { color: var(--live); }
 .cal__frame { width: 100%; min-height: 600px; max-height: 760px; overflow: auto; }
 .vip { margin-top: 24px; padding: 32px; display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .vip p { margin-top: 12px; max-width: 520px; font-family: var(--font-serif); font-size: 1.5rem; line-height: 1.3; }

@@ -72,7 +72,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 .tile:hover img { transform: scale(1.05); }
 .grid-enter-active, .grid-leave-active { transition: opacity .3s; }
 .grid-enter-from, .grid-leave-to { opacity: 0; }
-.lightbox { position: fixed; inset: 0; z-index: 100; background: oklch(5% 0 0 / .92); display: grid; place-items: center; padding: 24px; cursor: zoom-out; }
+.lightbox { position: fixed; inset: 0; z-index: 100; background: oklch(5% 0 0 / .92); display: grid; place-items: center; padding: 24px; cursor: zoom-out; color: #fff; }
 .lightbox img { max-height: 90vh; max-width: 100%; border-radius: var(--radius); }
 .lightbox__close { position: absolute; top: 20px; right: 24px; font-size: 24px; }
 @media (max-width: 720px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }

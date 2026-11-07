@@ -1,6 +1,9 @@
-/* Design tokens — graphite & platinum theme, brand color #60646b */
-:root {
-  --radius: 4px;
+/* Design tokens — graphite & platinum theme, brand color #60646b
+   Dark is the default; [data-theme="light"] on <html> switches to light.
+   `.on-dark` forces dark text tokens (used over the hero photo). */
+:root,
+.on-dark {
+  color-scheme: dark;
 
   /* Graphite neutrals */
   --background: #16171a;
@@ -28,11 +31,62 @@
   --gradient-hairline: linear-gradient(90deg, transparent, rgb(197 201 207 / .28), transparent);
 
   --shadow-luxe: 0 40px 90px -30px rgb(0 0 0 / .75), 0 0 0 1px rgb(255 255 255 / .06);
+
+  /* Surfaces */
+  --header-bg: rgb(22 23 26 / .78);
+  --alt-bg:
+    radial-gradient(900px 420px at 12% 0%, rgb(124 129 137 / .16), transparent 70%),
+    radial-gradient(700px 380px at 95% 100%, rgb(96 100 107 / .14), transparent 70%),
+    linear-gradient(180deg, #1c1e22 0%, #17181b 100%);
+  --footer-glow: rgb(124 129 137 / .14);
+  --ghost-border: rgb(255 255 255 / .2);
+  --ghost-bg: rgb(255 255 255 / .03);
+  --ghost-bg-hover: rgb(255 255 255 / .07);
+  --live: #5fd38a;
+}
+
+:root {
+  --radius: 4px;
   --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
   --container: 1240px;
   --header-h: 76px;
 }
+
+/* Light theme — soft platinum paper, graphite ink, same #60646b brand */
+[data-theme="light"] {
+  color-scheme: light;
+  --background: #f4f5f7;
+  --foreground: #16171a;
+  --card: #ffffff;
+  --card-top: #ffffff;
+  --secondary: #eceef1;
+  --muted-foreground: #565b63;
+  --border: rgb(22 23 26 / .1);
+  --input: #ffffff;
+  --ink: #e9ebef;
+  --accent-text: #4a4e55;
+
+  --gradient-metal: linear-gradient(100deg, #2b2d31 0%, #6b7078 30%, #34373c 52%, #868b93 78%, #43464c 100%);
+  --gradient-heading: linear-gradient(180deg, #16171a 25%, #4a4e55 100%);
+  --gradient-border: linear-gradient(140deg, rgb(22 23 26 / .16), rgb(22 23 26 / .04) 40%, rgb(96 100 107 / .08) 62%, rgb(22 23 26 / .14));
+  --gradient-hairline: linear-gradient(90deg, transparent, rgb(96 100 107 / .35), transparent);
+  --shadow-luxe: 0 30px 70px -30px rgb(22 23 26 / .28), 0 0 0 1px rgb(22 23 26 / .06);
+
+  --header-bg: rgb(244 245 247 / .82);
+  --alt-bg:
+    radial-gradient(900px 420px at 12% 0%, rgb(124 129 137 / .14), transparent 70%),
+    radial-gradient(700px 380px at 95% 100%, rgb(96 100 107 / .1), transparent 70%),
+    linear-gradient(180deg, #eceef1 0%, #f4f5f7 100%);
+  --footer-glow: rgb(96 100 107 / .12);
+  --ghost-border: rgb(22 23 26 / .2);
+  --ghost-bg: rgb(22 23 26 / .02);
+  --ghost-bg-hover: rgb(22 23 26 / .06);
+  --live: #1f8a4c;
+}
+
+body { transition: background-color .3s ease, color .3s ease; }
+.on-dark { color: var(--foreground); }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
@@ -75,12 +129,7 @@ em, .text-metal {
   content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
   width: min(var(--container), 92%); height: 1px; background: var(--gradient-hairline);
 }
-.section--alt {
-  background:
-    radial-gradient(900px 420px at 12% 0%, rgb(124 129 137 / .16), transparent 70%),
-    radial-gradient(700px 380px at 95% 100%, rgb(96 100 107 / .14), transparent 70%),
-    linear-gradient(180deg, #1c1e22 0%, #17181b 100%);
-}
+.section--alt { background: var(--alt-bg); }
 
 .eyebrow {
   display: inline-flex; align-items: center; gap: 12px;
@@ -116,11 +165,12 @@ em, .text-metal {
 }
 .btn--primary:hover::after { transform: translateX(130%); }
 .btn--ghost {
-  border: 1px solid rgb(255 255 255 / .2);
-  background: rgb(255 255 255 / .03);
+  border: 1px solid var(--ghost-border);
+  background: var(--ghost-bg);
+  color: var(--foreground);
   backdrop-filter: blur(8px);
 }
-.btn--ghost:hover { border-color: var(--accent-text); color: #fff; background: rgb(255 255 255 / .07); }
+.btn--ghost:hover { border-color: var(--accent-text); background: var(--ghost-bg-hover); }
 
 /* Cards with gradient hairline border */
 .card {

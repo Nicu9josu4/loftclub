@@ -178,5 +178,7 @@
   "notfound.title": "Page not found.",
   "notfound.back": "Back to home",
   "faq.q5": "How do I book?",
-  "faq.a5": "Pick a date in the calendar above, call us at +373 68 886 345, or write to us on Instagram or Telegram."
+  "faq.a5": "Pick a date in the calendar above, call us at +373 68 886 345, or write to us on Instagram or Telegram.",
+  "theme.toLight": "Switch to light theme",
+  "theme.toDark": "Switch to dark theme"
 }

@@ -12,7 +12,8 @@ const stats = [
 </script>
 
 <template>
-  <section class="hero">
+  <!-- on-dark: text over the photo stays light in both themes -->
+  <section class="hero on-dark">
     <img class="hero__bg" :src="heroImg" alt="" fetchpriority="high" />
     <div class="hero__shade" />
     <div class="container hero__content">
@@ -45,6 +46,10 @@ const stats = [
   position: absolute; inset: 0;
   background: linear-gradient(90deg, rgb(18 20 23 / .92) 0%, rgb(18 20 23 / .6) 55%, rgb(18 20 23 / .3)),
               linear-gradient(0deg, var(--background), transparent 30%);
+}
+/* Light theme: no fade into the (light) page — keep the photo's edge crisp */
+:global([data-theme="light"] .hero__shade) {
+  background: linear-gradient(90deg, rgb(18 20 23 / .9) 0%, rgb(18 20 23 / .55) 55%, rgb(18 20 23 / .25));
 }
 .hero__content { position: relative; padding-top: calc(var(--header-h) + 48px); padding-bottom: 80px; max-width: var(--container); }
 .hero h1 { font-size: clamp(3rem, 8vw, 6.5rem); max-width: 14ch; margin: 24px 0; }

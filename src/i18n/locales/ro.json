@@ -178,5 +178,7 @@
   "notfound.title": "Pagina nu a fost găsită.",
   "notfound.back": "Înapoi acasă",
   "faq.q5": "Cum rezerv?",
-  "faq.a5": "Alege o dată în calendarul de mai sus, sună-ne la +373 68 886 345 sau scrie-ne pe Instagram ori Telegram."
+  "faq.a5": "Alege o dată în calendarul de mai sus, sună-ne la +373 68 886 345 sau scrie-ne pe Instagram ori Telegram.",
+  "theme.toLight": "Comută la tema luminoasă",
+  "theme.toDark": "Comută la tema întunecată"
 }

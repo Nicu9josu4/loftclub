@@ -1,12 +1,18 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { useRoute } from 'vue-router'
 import { useI18n } from '@/i18n'
+import { useTheme } from '@/composables/useTheme'
 import { site } from '@/config/site'
 import logo from '@/assets/images/logo.png'
 
 const { t, locale, locales } = useI18n()
+const { theme, toggle } = useTheme()
+const route = useRoute()
 const scrolled = ref(false)
 const open = ref(false)
+// Transparent over the hero photo (always dark text tokens); solid once scrolled or off the home page
+const solid = computed(() => scrolled.value || open.value || route.name !== 'home')
 
 const links = [
   { href: '#spaces', key: 'nav.spaces' },
@@ -23,7 +29,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 </script>
 
 <template>
-  <header class="header" :class="{ 'is-scrolled': scrolled || open }">
+  <header class="header" :class="{ 'is-scrolled': solid, 'on-dark': !solid }">
     <div class="container header__inner">
       <RouterLink :to="{ path: '/', hash: '#top' }" class="brand" @click="open = false">
         <img :src="logo" alt="" width="36" height="36" />
@@ -43,6 +49,22 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
             @click="locale = l"
           >{{ l }}</button>
         </div>
+        <button
+          class="theme-toggle"
+          :aria-label="theme === 'dark' ? t('theme.toLight') : t('theme.toDark')"
+          :title="theme === 'dark' ? t('theme.toLight') : t('theme.toDark')"
+          @click="toggle"
+        >
+          <!-- sun (shown in dark mode) -->
+          <svg v-if="theme === 'dark'" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+          <!-- moon (shown in light mode) -->
+          <svg v-else viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" />
+          </svg>
+        </button>
         <RouterLink :to="{ path: '/', hash: '#booking' }" class="btn btn--primary header__cta">{{ t('cta.book') }} →</RouterLink>
         <button class="burger" :aria-expanded="open" aria-label="Open menu" @click="open = !open">
           <span /><span />
@@ -59,7 +81,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
   border-bottom: 1px solid transparent;
 }
 .header.is-scrolled {
-  background: rgb(22 23 26 / .78); backdrop-filter: blur(14px);
+  background: var(--header-bg); backdrop-filter: blur(14px);
   border-bottom-color: var(--border);
 }
 .header__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
@@ -71,6 +93,12 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 .lang { display: flex; border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
 .lang button { padding: 4px 10px; border-radius: 999px; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted-foreground); }
 .lang button.active { background: var(--gradient-accent); color: var(--on-accent); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25); }
+.theme-toggle {
+  width: 36px; height: 36px; display: grid; place-items: center; border-radius: 999px;
+  border: 1px solid var(--border); color: var(--muted-foreground);
+  transition: color .2s, border-color .2s, transform .3s;
+}
+.theme-toggle:hover { color: var(--foreground); border-color: var(--accent-text); transform: rotate(15deg); }
 .header__cta { padding: 10px 20px; }
 .burger { display: none; width: 40px; height: 40px; flex-direction: column; justify-content: center; gap: 6px; padding: 10px; }
 .burger span { height: 1px; background: var(--foreground); }

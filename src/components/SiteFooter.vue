@@ -43,7 +43,7 @@ const links = ['spaces', 'gallery', 'faq', 'about']
 </template>
 
 <style scoped>
-.footer { position: relative; background: radial-gradient(900px 320px at 50% 0%, rgb(124 129 137 / .14), transparent 70%), var(--ink); padding-top: 80px; }
+.footer { position: relative; background: radial-gradient(900px 320px at 50% 0%, var(--footer-glow), transparent 70%), var(--ink); padding-top: 80px; }
 .footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--gradient-hairline); }
 .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 40px; }
 .footer__grid > div { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
