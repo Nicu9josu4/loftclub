@@ -1,6 +1,27 @@
-﻿################################################################################
-# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
-################################################################################
+﻿# Dependencies & build
+node_modules/
+dist/
+*.local
 
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Editors / OS
 /.vs
-/LoftClub/obj
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Legacy .NET build output (Visual Studio may still regenerate /obj while open)
+_legacy/dotnet/bin/
+_legacy/dotnet/obj/
+/bin/
+/obj/
+
+# Logs
+npm-debug.log*
+*.log

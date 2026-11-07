@@ -1,0 +1,28 @@
+# Auto-deploy to the .md host on every push to main.
+# Add repository secrets: FTP_HOST, FTP_USER, FTP_PASSWORD (Settings → Secrets → Actions).
+# Optional repository variables: FTP_REMOTE_DIR (default /public_html), FTP_SECURE (default true).
+name: Deploy to hosting
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/deploy-ftp.mjs
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_REMOTE_DIR: ${{ vars.FTP_REMOTE_DIR || '/public_html' }}
+          FTP_SECURE: ${{ vars.FTP_SECURE || 'true' }}
