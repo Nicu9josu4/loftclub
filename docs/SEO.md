@@ -23,6 +23,11 @@ document root set to `httpdocs/dist`. Check these open in a browser:
 - https://loftclub.md/sitemap.xml · https://loftclub.md/robots.txt
 
 ### 2. Google Search Console — https://search.google.com/search-console
+> **Done:** verified with the **HTML file** method —
+> `public/google3e02fbfa71cac533.html` is published at
+> `https://loftclub.md/google3e02fbfa71cac533.html`. **Never delete this file**, or Google
+> will lose the verification. (The HTML-tag steps below are an alternative and aren't needed.)
+
 1. **Add property** → choose **URL prefix** → `https://loftclub.md/`
 2. Pick **HTML tag** verification. Google shows something like
    `<meta name="google-site-verification" content="AbC123…" />`
