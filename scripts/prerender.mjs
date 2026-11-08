@@ -24,7 +24,7 @@ if (!existsSync(join(dist, 'index.html')) || !existsSync(ssrEntry)) {
   process.exit(1)
 }
 
-const { render, messages, locales, homePaths, defaultLocale, site } = await import(pathToFileURL(ssrEntry).href)
+const { render, messages, locales, homePaths, defaultLocale, site, buildSchema, seoMedia } = await import(pathToFileURL(ssrEntry).href)
 
 const base = (process.env.VITE_BASE || '/').replace(/\/?$/, '/')
 const siteUrl = (process.env.SITE_URL || site.url).replace(/\/+$/, '')
@@ -37,53 +37,10 @@ const template = readFileSync(join(dist, 'index.html'), 'utf8')
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const jsonLd = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`
 
+// Structured data (schema.org JSON-LD) — built by src/seo/schema.js
 function structuredData(lang) {
-  const m = messages[lang]
-  const url = abs(homePaths[lang])
-  const s = site.seo || {}
-  const business = {
-    '@context': 'https://schema.org',
-    '@type': ['LocalBusiness', 'EventVenue'],
-    '@id': `${abs('/')}#venue`,
-    name: site.name,
-    description: m['meta.description'],
-    url,
-    logo: abs('/favicon.png'),
-    image: [abs('/og-image.png')],
-    telephone: site.phoneHref.replace('tel:', ''),
-    email: site.email,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: site.address,
-      addressLocality: 'Chișinău',
-      addressCountry: 'MD',
-      ...(s.postalCode ? { postalCode: s.postalCode } : {})
-    },
-    ...(s.geo ? { geo: { '@type': 'GeoCoordinates', latitude: s.geo.lat, longitude: s.geo.lng } } : {}),
-    ...(s.priceRange ? { priceRange: s.priceRange } : {}),
-    ...(s.openingHours?.length ? { openingHours: s.openingHours } : {}),
-    hasMap: site.mapUrl,
-    maximumAttendeeCapacity: 50,
-    sameAs: Object.values(site.social)
-  }
-  const faq = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    inLanguage: lang,
-    mainEntity: [1, 2, 3, 4, 5].map((n) => ({
-      '@type': 'Question',
-      name: m[`faq.q${n}`],
-      acceptedAnswer: { '@type': 'Answer', text: m[`faq.a${n}`] }
-    }))
-  }
-  const website = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: site.name,
-    url: abs('/'),
-    inLanguage: locales
-  }
-  return [business, faq, website].map(jsonLd).join('\n    ')
+  const graph = buildSchema({ lang, locales, m: messages[lang], site, media: seoMedia, abs, homePaths })
+  return jsonLd(graph)
 }
 
 function verificationTags() {

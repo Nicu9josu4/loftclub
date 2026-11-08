@@ -8,7 +8,7 @@
 | **Pre-rendered HTML** | every page ships its full text in the HTML, so Google *and* Yandex read it without running JavaScript |
 | **Titles & descriptions** | per language, written for searches like *sală evenimente Chișinău*, *зал для мероприятий Кишинёв* |
 | **hreflang + canonical** | tells search engines the three pages are translations of each other, and which address is the main one |
-| **Structured data** | `LocalBusiness/EventVenue` (name, address, phone, photos, Instagram/Telegram) and `FAQPage` |
+| **Structured data** | `src/seo/schema.js` — one schema.org `@graph` per language: `LocalBusiness`+`EventVenue` (address, contacts, languages, photos, Instagram/Telegram), the two zones as `Place` (area, capacity, features), services as `OfferCatalog`, `WebSite`, `WebPage`, `FAQPage` and 2 `VideoObject`s. Guest reviews are intentionally **not** marked up (self-published review stars are not allowed). |
 | **sitemap.xml** | `https://loftclub.md/sitemap.xml` — all pages, language links and venue photos |
 | **robots.txt** | allows everything except `/api/`, points to the sitemap |
 | **404 page** | unknown addresses return a real 404 (not indexed) |

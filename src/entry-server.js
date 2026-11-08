@@ -11,3 +11,5 @@ export async function render(url) {
 
 export { messages, locales, homePaths, defaultLocale } from './i18n'
 export { site } from './config/site'
+export { buildSchema } from './seo/schema'
+export { seoMedia } from './seo/media'

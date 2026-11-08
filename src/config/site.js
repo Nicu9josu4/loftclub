@@ -34,6 +34,8 @@ export const site = {
     postalCode: '',      // e.g. 'MD-2001'
     geo: null,           // e.g. { lat: 47.02, lng: 28.83 } — right-click the place in Google Maps to copy
     priceRange: '',      // e.g. '3000–3500 MDL'
-    openingHours: []     // e.g. ['Mo-Su 10:00-23:00']
+    openingHours: [],    // e.g. ['Mo-Su 10:00-23:00']
+    foundingDate: '',    // e.g. '2024' — year Loft Club opened
+    mediaPublished: '2026-11-08' // date the current photos/videos went online (VideoObject uploadDate)
   }
 }

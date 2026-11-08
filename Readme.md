@@ -32,6 +32,8 @@ Builds to plain static, pre-rendered files, so it runs on any shared host (Plesk
 │  ├─ app.js / App.vue
 │  ├─ router/index.js         # one route per language + 404
 │  ├─ config/site.js          # phone, e-mail, address, socials, Cal.com, SEO + verification codes
+│  ├─ seo/schema.js           # schema.org structured data (JSON-LD @graph) per language
+│  ├─ seo/media.js            # photos/videos referenced by the structured data
 │  ├─ i18n/                   # RO (default), RU, EN — flat keys
 │  ├─ composables/            # useReveal, useTheme
 │  ├─ assets/{images,styles}
