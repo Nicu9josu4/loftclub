@@ -1,8 +1,22 @@
 <script setup>
+import { ref, onMounted } from 'vue'
 import { useI18n } from '@/i18n'
-import heroImg from '@/assets/images/panoramic-dining.jpg'
+import heroImg from '@/assets/images/venue/panoramic-catering-table.jpg'
+import videoWide from '@/assets/videos/loft-lights-wide.mp4'
+import videoTall from '@/assets/videos/loft-lights.mp4'
 
 const { t } = useI18n()
+
+// The photo shows instantly (and is what search engines see). The Loft light
+// video fades in on top once it can play — skipped for "reduce motion" and data-saver users.
+const videoSrc = ref(null)
+const videoReady = ref(false)
+onMounted(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const saveData = navigator.connection?.saveData
+  if (reduceMotion || saveData) return
+  videoSrc.value = window.matchMedia('(min-aspect-ratio: 1/1)').matches ? videoWide : videoTall
+})
 const stats = [
   { value: '50+', key: 'stats.capacity' },
   { value: '150', key: 'stats.sqft' },
@@ -14,7 +28,17 @@ const stats = [
 <template>
   <!-- on-dark: text over the photo stays light in both themes -->
   <section class="hero on-dark">
-    <img class="hero__bg" :src="heroImg" alt="" fetchpriority="high" />
+    <img class="hero__bg" :src="heroImg" :alt="t('photo.hero')" fetchpriority="high" />
+    <video
+      v-if="videoSrc"
+      class="hero__bg hero__video"
+      :class="{ 'is-ready': videoReady }"
+      :src="videoSrc"
+      autoplay muted loop playsinline
+      preload="auto"
+      aria-hidden="true"
+      @canplay="videoReady = true"
+    />
     <div class="hero__shade" />
     <div class="container hero__content">
       <span class="eyebrow">{{ t('hero.eyebrow') }}</span>
@@ -42,6 +66,8 @@ const stats = [
 <style scoped>
 .hero { position: relative; min-height: 100svh; display: flex; align-items: center; overflow: hidden; }
 .hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero__video { opacity: 0; transition: opacity 1.2s ease; }
+.hero__video.is-ready { opacity: 1; }
 .hero__shade {
   position: absolute; inset: 0;
   background: linear-gradient(90deg, rgb(23 23 23 / .92) 0%, rgb(23 23 23 / .6) 55%, rgb(23 23 23 / .3)),

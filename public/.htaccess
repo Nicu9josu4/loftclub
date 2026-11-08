@@ -5,6 +5,7 @@ Options -Indexes
 DirectoryIndex index.html
 AddDefaultCharset UTF-8
 AddType application/xml .xml
+AddType video/mp4 .mp4
 
 # Real "not found" pages for unknown addresses (search engines need a true 404,
 # not the home page). If the site lives in a sub-folder, prefix the path, e.g. /new/404.html
@@ -46,10 +47,11 @@ ErrorDocument 404 /404.html
   ExpiresByType image/png "access plus 1 week"
   ExpiresByType image/webp "access plus 1 month"
   ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType video/mp4 "access plus 1 month"
 </IfModule>
 <IfModule mod_headers.c>
   # Files with a content hash in their name (e.g. index-B6aJUh5p.js) never change
-  <FilesMatch "-[\w-]{8}\.(js|css|jpe?g|png|webp|woff2)$">
+  <FilesMatch "-[\w-]{8}\.(js|css|jpe?g|png|webp|woff2|mp4)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
   <FilesMatch "\.html$">

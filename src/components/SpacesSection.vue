@@ -1,8 +1,8 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { useI18n } from '@/i18n'
-import loftImg from '@/assets/images/loft-party.jpg'
-import panoImg from '@/assets/images/panoramic-day.jpg'
+import loftImg from '@/assets/images/venue/loft-evening-table.jpg'
+import panoImg from '@/assets/images/venue/panoramic-long-table.jpg'
 
 const { t } = useI18n()
 const spaces = [

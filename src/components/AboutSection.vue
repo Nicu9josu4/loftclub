@@ -1,6 +1,6 @@
 <script setup>
 import { useI18n } from '@/i18n'
-import img from '@/assets/images/loft-black.jpg'
+import img from '@/assets/images/venue/photo-wall-balloons.jpg'
 
 const { t } = useI18n()
 const stats = [
@@ -13,7 +13,7 @@ const stats = [
 <template>
   <section id="about" class="section">
     <div class="container about">
-      <img :src="img" alt="Loft Club" loading="lazy" class="reveal" />
+      <img :src="img" :alt="t('photo.about')" loading="lazy" class="reveal" />
       <div class="reveal">
         <span class="eyebrow">{{ t('about.eyebrow') }}</span>
         <h2>{{ t('about.title') }}</h2>
