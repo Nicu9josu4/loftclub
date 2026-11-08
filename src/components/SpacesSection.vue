@@ -20,6 +20,7 @@ const space = computed(() => spaces.find((s) => s.id === active.value))
         <span class="eyebrow">{{ t('spaces.eyebrow') }}</span>
         <h2>{{ t('spaces.title.1') }}<br /><em>{{ t('spaces.title.2') }}</em></h2>
         <p>{{ t('spaces.desc') }}</p>
+        <p>{{ t('spaces.desc2') }}</p>
       </div>
 
       <div class="tabs" role="tablist">

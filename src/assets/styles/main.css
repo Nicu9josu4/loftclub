@@ -156,6 +156,7 @@ em, .text-metal {
 .section-head { max-width: 660px; margin-bottom: 52px; }
 .section-head h2 { font-size: clamp(2.3rem, 4.8vw, 3.8rem); margin: 18px 0; }
 .section-head p { color: var(--muted-foreground); font-size: 1.05rem; }
+.section-head p + p { margin-top: 14px; }
 .section-head--center { margin-inline: auto; text-align: center; }
 .section-head--center .eyebrow { justify-content: center; }
 
