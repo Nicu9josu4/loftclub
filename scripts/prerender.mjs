@@ -84,7 +84,8 @@ for (const lang of locales) {
   const head = [
     `<link rel="canonical" href="${url}" />`,
     ...alternates,
-    `<meta name="robots" content="index, follow, max-image-preview:large" />`,
+    `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />`,
+    `<meta name="keywords" content="${esc(m['meta.keywords'])}" />`,
     verificationTags(),
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="${esc(site.name)}" />`,

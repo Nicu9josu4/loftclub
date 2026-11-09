@@ -220,6 +220,7 @@ export function buildSchema({ lang, locales, m, site, media, abs, homePaths }) {
     url: pageUrl,
     name: m['meta.title'],
     description: m['meta.description'],
+    keywords: m['meta.keywords'],
     inLanguage: lang,
     isPartOf: { '@id': id.website },
     about: { '@id': id.venue },
