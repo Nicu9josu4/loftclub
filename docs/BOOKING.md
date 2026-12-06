@@ -1,7 +1,7 @@
 # Rezervări Loft Club — specificație
 
 Calendar propriu pe site (înlocuiește Cal.com), panou de administrare și bon pentru client.
-Datele stau în PostgreSQL pe host.md (Plesk), logica în PHP (`public/api/`).
+Datele stau în MariaDB pe host.md (Plesk, cu phpMyAdmin), logica în PHP (`public/api/`).
 
 ## Faze
 
@@ -50,17 +50,18 @@ Adminul poate adăuga și manual: rezervări primite la telefon / cash sau **blo
 
 ## Tehnic
 
-- `public/api/` — PHP 8.1+, PDO PostgreSQL. `api/lib/` nu e accesibil din browser.
+- `public/api/` — PHP 8.1+, PDO MySQL (MariaDB 10.5+ / MySQL 8). `api/lib/` nu e accesibil din browser.
 - Configurarea cu parole stă **în afara folderului public**: `private/config.php` (local: în rădăcina proiectului,
   ignorat de git; pe server: lângă `httpdocs`). Se generează din `.env` la deploy.
-- Suprapunerile sunt imposibile chiar și la 2 cereri simultane: regulă `EXCLUDE` în PostgreSQL pe intervalul
-  `[început, sfârșit + curățenie)`.
+- Suprapunerile sunt imposibile chiar și la 2 cereri simultane: orice salvare care ocupă un interval se face sub
+  o blocare comună (`GET_LOCK`), cu verificarea intervalului `[început, sfârșit + curățenie)` înainte de scriere.
 - Pagini: `/admin/` (panou) și `/bon/COD` (bon) — `noindex`, excluse din sitemap.
-- Local: PostgreSQL din Docker + PHP în Docker (`docker/php`), vezi Readme.
+- Local: MariaDB 10.6 în Docker + PHP în Docker (`docker/php`).
 
 ## Pornire locală
 
-1. Docker Desktop pornit. Baza: containerul PostgreSQL existent, utilizator `loftclub`, baza `loftclub_app`.
+1. Docker Desktop pornit. Baza: containerul `loftclub_mariadb` (MariaDB 10.6, port **3307**), utilizator `loftclub`,
+   baza `loftclub_app`; parolele locale sunt în `private/mariadb-dev.txt`.
 2. `private/config.php` există deja local (parola bazei, `setup_token`, emailurile merg în `private/mail.log`).
 3. `npm run api` — PHP 8.2 în Docker pe portul 8081 (`docker/php/`).
 4. `npm run dev` — site-ul pe http://localhost:5174, `/api` merge automat la PHP.
@@ -68,9 +69,9 @@ Adminul poate adăuga și manual: rezervări primite la telefon / cash sau **blo
 
 ## Punere în funcțiune pe host.md (Plesk)
 
-1. **Plesk → Databases → Add Database**: PostgreSQL, nume `loftclub_app`, *Related site* = loftclub.md,
+1. **Plesk → Databases → Add Database**: **MariaDB**, nume `loftclub_app`, *Related site* = loftclub.md,
    utilizator nou cu parolă generată (fără „access to all databases”).
-2. **Plesk → PHP Settings**: verifică să fie activă extensia `pdo_pgsql` (altfel cere-o la suportul host.md).
+2. **Plesk → PHP Settings**: extensia `pdo_mysql` trebuie să fie activă (de obicei este).
 3. În `.env` (local, niciodată în git): `FTP_REMOTE_DIR=/httpdocs`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`,
    `SETUP_TOKEN` (un cod lung la întâmplare).
 4. `npm run deploy` — urcă site-ul și generează `/private/config.php` lângă `httpdocs` (nu e accesibil din browser).
@@ -78,6 +79,11 @@ Adminul poate adăuga și manual: rezervări primite la telefon / cash sau **blo
    Se creează tabelele și primul administrator. A doua oară nu mai funcționează (protecție).
 6. **Setări** în admin: completează datele firmei pentru bon; verifică prețurile.
 7. Fă o rezervare de test pe site și verifică emailul la events@loftclub.md.
+
+**phpMyAdmin**: Plesk → Databases → `loftclub_app` → **phpMyAdmin**. Tabelele: `bookings` (rezervările),
+`admins`, `settings` (prețuri, program, datele firmei, ca JSON), `rate_events` (protecție anti-spam).
+Copie de rezervă: phpMyAdmin → **Export** → SQL. Dacă „Prima configurare” nu poate crea tabelele, le poți crea
+manual: phpMyAdmin → **Import** → fișierul `public/api/lib/schema.sql`, apoi „Prima configurare” doar creează adminul.
 
 ### Varianta: datele bazei din variabile de mediu (fără `private/config.php`)
 
@@ -89,7 +95,7 @@ față de `config.php`; dacă nu există nici variabile, nici `config.php`, API-
 
 ```apache
 SetEnv DB_HOST localhost
-SetEnv DB_PORT 5432
+SetEnv DB_PORT 3306
 SetEnv DB_NAME numele_bazei
 SetEnv DB_USER utilizatorul_bazei
 SetEnv DB_PASSWORD parola_bazei

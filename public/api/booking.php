@@ -42,7 +42,7 @@ $price = price_for($r, $package, minutes_between($start, $end), $guests);
 $row = [
     'status' => 'pending', 'package' => $package,
     'starts_at' => fmt_ts($start), 'ends_at' => fmt_ts($end), 'busy_until' => fmt_ts(busy_until($r, $end, 'pending')),
-    'guests' => $guests, 'standing' => $standing ? 'true' : 'false', 'event_type' => $event,
+    'guests' => $guests, 'standing' => $standing ? 1 : 0, 'event_type' => $event,
     'client_name' => $name, 'client_phone' => $phone, 'client_email' => $email, 'lang' => $lang,
     'food' => $food, 'catering_guests' => $cateringGuests,
     'preferences' => clean($in['preferences'] ?? '', 2000, true),
@@ -50,23 +50,10 @@ $row = [
 ] + $price;
 
 rate_hit('booking');
-for ($try = 0; $try < 3; $try++) {
-    $row['code'] = new_code();
-    $cols = array_keys($row);
-    $sql = 'INSERT INTO bookings (' . implode(',', $cols) . ') VALUES (' . implode(',', array_map(fn($c) => ':' . $c, $cols)) . ') RETURNING id';
-    try {
-        $q = db()->prepare($sql);
-        $q->execute($row);
-        $row['id'] = (int)$q->fetchColumn();
-        break;
-    } catch (PDOException $e) {
-        if ($e->getCode() === '23P01') json_error('taken', 409);       // overlaps another booking
-        if ($e->getCode() !== '23505' || $try === 2) {                  // 23505 = code collision → retry
-            error_log('loftclub booking: ' . $e->getMessage());
-            json_error('db', 500);
-        }
-    }
-}
+lock_bookings();
+assert_free($row['starts_at'], $row['busy_until']);   // 409 "taken" if someone was faster
+$row = insert_booking($row);
+unlock_bookings();
 
 $row['standing'] = $standing;
 mail_new_request($row);

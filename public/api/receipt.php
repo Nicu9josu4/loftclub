@@ -10,9 +10,9 @@ if (!rate_limit('receipt', 60, 600)) json_error('rate', 429);
 $q = db()->prepare("SELECT code, status, package, guests, standing, event_type, client_name, client_phone, client_email, lang,
                            food, catering_guests, preferences, base_price, extra_minutes, extra_price, guests_price,
                            discount, price_manual, total, advance, advance_paid, advance_method,
-                           to_char(starts_at, 'YYYY-MM-DD\"T\"HH24:MI') AS starts_at,
-                           to_char(ends_at, 'YYYY-MM-DD\"T\"HH24:MI') AS ends_at,
-                           to_char(created_at, 'YYYY-MM-DD\"T\"HH24:MI') AS created_at
+                           DATE_FORMAT(starts_at, '" . SQL_TS . "') AS starts_at,
+                           DATE_FORMAT(ends_at, '" . SQL_TS . "') AS ends_at,
+                           DATE_FORMAT(created_at, '" . SQL_TS . "') AS created_at
                     FROM bookings WHERE code = ? AND package <> 'block'");
 $q->execute([$code]);
 $b = $q->fetch();
@@ -20,4 +20,4 @@ if (!$b) {
     rate_hit('receipt');
     json_error('not_found', 404);
 }
-json_out(['ok' => true, 'booking' => $b, 'company' => setting('company', new stdClass())]);
+json_out(['ok' => true, 'booking' => typed_booking($b),'company' => setting('company', new stdClass())]);

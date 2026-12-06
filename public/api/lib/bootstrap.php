@@ -41,8 +41,8 @@ function config(): array
     $dbName = env_value('DB_NAME');
     if ($dbName !== null) {
         $host = env_value('DB_HOST') ?? 'localhost';
-        $port = env_value('DB_PORT') ?? '5432';
-        $c['db']['dsn'] = "pgsql:host=$host;port=$port;dbname=$dbName";
+        $port = env_value('DB_PORT') ?? '3306';
+        $c['db']['dsn'] = "mysql:host=$host;port=$port;dbname=$dbName;charset=utf8mb4";
     }
     $map = [
         'DB_USER'     => ['db', 'user'],
@@ -83,8 +83,11 @@ function db(): PDO
             PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_EMULATE_PREPARES   => false,
+            PDO::ATTR_STRINGIFY_FETCHES  => false,
         ]);
-        $pdo->exec("SET TIME ZONE 'Europe/Chisinau'");
+        // NOW() / CURRENT_TIMESTAMP in Chișinău time (+02:00 in winter, +03:00 in summer).
+        // A numeric offset works even where the server has no time-zone tables loaded.
+        $pdo->exec("SET time_zone = '" . date('P') . "'");
     } catch (PDOException $e) {
         error_log('loftclub db: ' . $e->getMessage());
         json_error('db', 500);
@@ -131,8 +134,8 @@ function clean($v, int $max = 200, bool $multiline = false): string
 function rate_limit(string $kind, int $max, int $seconds): bool
 {
     $pdo = db();
-    $pdo->prepare("DELETE FROM rate_events WHERE at < now() - interval '1 day'")->execute();
-    $q = $pdo->prepare("SELECT count(*) FROM rate_events WHERE kind = ? AND ip = ? AND at > now() - make_interval(secs => ?)");
+    $pdo->prepare('DELETE FROM rate_events WHERE at < NOW() - INTERVAL 1 DAY')->execute();
+    $q = $pdo->prepare('SELECT COUNT(*) FROM rate_events WHERE kind = ? AND ip = ? AND at > NOW() - INTERVAL ? SECOND');
     $q->execute([$kind, client_ip(), $seconds]);
     return (int)$q->fetchColumn() < $max;
 }
@@ -153,7 +156,7 @@ function new_code(): string
 
 function setting(string $key, $default = null)
 {
-    $q = db()->prepare('SELECT value FROM settings WHERE key = ?');
+    $q = db()->prepare('SELECT value FROM settings WHERE `key` = ?');
     $q->execute([$key]);
     $v = $q->fetchColumn();
     return $v === false ? $default : json_decode($v, true);
@@ -161,9 +164,29 @@ function setting(string $key, $default = null)
 
 function save_setting(string $key, $value): void
 {
-    db()->prepare('INSERT INTO settings (key, value) VALUES (?, ?::jsonb)
-                   ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()')
+    db()->prepare('INSERT INTO settings (`key`, value) VALUES (?, ?)
+                   ON DUPLICATE KEY UPDATE value = VALUES(value)')
         ->execute([$key, json_encode($value, JSON_UNESCAPED_UNICODE)]);
+}
+
+// Run lib/schema.sql (statements end with ";" at the end of a line)
+function run_schema(): void
+{
+    $sql = preg_replace('/^\s*--.*$/m', '', file_get_contents(__DIR__ . '/schema.sql'));
+    foreach (preg_split('/;\s*$/m', $sql) as $stmt) {
+        if (trim($stmt) !== '') db()->exec($stmt);
+    }
+}
+
+// MariaDB returns 0/1 and numbers; the browser expects real booleans and numbers
+const BOOL_FIELDS = ['standing', 'price_manual', 'advance_paid'];
+const INT_FIELDS = ['id', 'guests', 'catering_guests', 'base_price', 'extra_minutes', 'extra_price', 'guests_price', 'discount', 'total', 'advance'];
+
+function typed_booking(array $b): array
+{
+    foreach (BOOL_FIELDS as $k) if (array_key_exists($k, $b)) $b[$k] = (bool)$b[$k];
+    foreach (INT_FIELDS as $k) if (array_key_exists($k, $b)) $b[$k] = (int)$b[$k];
+    return $b;
 }
 
 function site_url(string $path = ''): string

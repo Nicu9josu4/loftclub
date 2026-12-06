@@ -129,13 +129,68 @@ function fmt_ts(DateTimeImmutable $d): string
 // Active bookings overlapping [from, to) — times only, no client data (public)
 function busy_ranges(string $from, string $to): array
 {
-    $q = db()->prepare("SELECT to_char(starts_at, 'YYYY-MM-DD\"T\"HH24:MI') AS start,
-                               to_char(ends_at, 'YYYY-MM-DD\"T\"HH24:MI') AS \"end\",
-                               to_char(busy_until, 'YYYY-MM-DD\"T\"HH24:MI') AS \"busyUntil\"
+    $q = db()->prepare("SELECT DATE_FORMAT(starts_at, '" . SQL_TS . "') AS start,
+                               DATE_FORMAT(ends_at, '" . SQL_TS . "') AS `end`,
+                               DATE_FORMAT(busy_until, '" . SQL_TS . "') AS busyUntil
                         FROM bookings
                         WHERE status IN ('pending', 'approved', 'blocked')
-                          AND starts_at < ?::timestamp AND busy_until > ?::timestamp
+                          AND starts_at < ? AND busy_until > ?
                         ORDER BY starts_at");
     $q->execute([$to, $from]);
     return $q->fetchAll();
+}
+
+// "2027-01-16T18:00" — the time format the browser works with
+const SQL_TS = '%Y-%m-%dT%H:%i';
+
+// ---------------------------------------------------------------- no overlaps
+// MariaDB has no "exclusion constraint", so every change that makes a booking active runs
+// like this:  lock_bookings() → assert_free() → INSERT/UPDATE → unlock_bookings().
+// The lock is shared by all requests, so two of them can never check-then-save at the same time.
+
+function lock_bookings(): void
+{
+    $got = db()->query("SELECT GET_LOCK('loftclub_bookings', 10)")->fetchColumn();
+    if ((int)$got !== 1) json_error('busy', 503);
+}
+
+function unlock_bookings(): void
+{
+    db()->query("SELECT RELEASE_LOCK('loftclub_bookings')")->fetchColumn();
+}
+
+// INSERT with a fresh receipt code (retried if the code already exists). Returns the row with id and code.
+function insert_booking(array $row): array
+{
+    for ($try = 0; $try < 3; $try++) {
+        $row['code'] = new_code();
+        $cols = array_keys($row);
+        try {
+            db()->prepare('INSERT INTO bookings (' . implode(',', $cols) . ') VALUES (' . implode(',', array_map(fn($c) => ':' . $c, $cols)) . ')')
+                ->execute($row);
+            $row['id'] = (int)db()->lastInsertId();
+            return $row;
+        } catch (PDOException $e) {
+            if (($e->errorInfo[1] ?? 0) === 1062 && $try < 2) continue; // duplicate code → new code
+            unlock_bookings();
+            error_log('loftclub booking insert: ' . $e->getMessage());
+            json_error('db', 500);
+        }
+    }
+    return $row;
+}
+
+// Stops with 409 "taken" when [start, busyUntil) touches another active booking
+// (each booking's range already includes its own cleaning time).
+function assert_free(string $start, string $busyUntil, int $exceptId = 0): void
+{
+    $q = db()->prepare("SELECT 1 FROM bookings
+                        WHERE status IN ('pending', 'approved', 'blocked')
+                          AND starts_at < ? AND busy_until > ? AND id <> ?
+                        LIMIT 1");
+    $q->execute([$busyUntil, $start, $exceptId]);
+    if ($q->fetchColumn()) {
+        unlock_bookings();
+        json_error('taken', 409);
+    }
 }

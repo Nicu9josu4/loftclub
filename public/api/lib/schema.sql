@@ -1,82 +1,76 @@
--- Loft Club bookings — PostgreSQL schema (idempotent: safe to run again).
--- Applied by api/admin.php?action=setup (first run) or by hand in Plesk → Databases → phpPgAdmin.
--- No extensions needed (works with a normal Plesk database user).
--- Times are local Chișinău time (timestamp without time zone).
+-- Loft Club bookings — MariaDB / MySQL schema (idempotent: safe to run again).
+-- Applied by api/admin.php?action=setup (first run) or by hand in Plesk → Databases → phpMyAdmin → Import.
+-- Needs MariaDB 10.5+ (or MySQL 8). Times are local Chișinău time (DATETIME, no time zone).
+-- Statements are separated by ";" at the end of a line (the setup action splits on that).
 
 CREATE TABLE IF NOT EXISTS settings (
-    key        text PRIMARY KEY,
-    value      jsonb NOT NULL,
-    updated_at timestamptz NOT NULL DEFAULT now()
-);
+    `key`      VARCHAR(64) NOT NULL PRIMARY KEY,
+    value      LONGTEXT NOT NULL,                      -- JSON
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS admins (
-    id            serial PRIMARY KEY,
-    username      text NOT NULL UNIQUE,
-    name          text NOT NULL DEFAULT '',
-    password_hash text NOT NULL,
-    lang          text NOT NULL DEFAULT 'ro',
-    created_at    timestamptz NOT NULL DEFAULT now(),
-    last_login_at timestamptz
-);
+    id            INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    username      VARCHAR(40) NOT NULL UNIQUE,
+    name          VARCHAR(80) NOT NULL DEFAULT '',
+    password_hash VARCHAR(255) NOT NULL,
+    lang          VARCHAR(2) NOT NULL DEFAULT 'ro',
+    created_at    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    last_login_at DATETIME NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Simple rate limiting (login attempts, booking requests)
 CREATE TABLE IF NOT EXISTS rate_events (
-    kind text NOT NULL,
-    ip   text NOT NULL,
-    at   timestamptz NOT NULL DEFAULT now()
-);
-CREATE INDEX IF NOT EXISTS rate_events_lookup ON rate_events (kind, ip, at);
+    kind VARCHAR(20) NOT NULL,
+    ip   VARCHAR(64) NOT NULL,
+    at   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    KEY rate_events_lookup (kind, ip, at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Overlaps are prevented in PHP (lib/rules.php → lock_bookings + assert_free): every insert or
+-- change that makes a booking active runs inside a lock, so two requests can never take the same time.
 CREATE TABLE IF NOT EXISTS bookings (
-    id              bigserial PRIMARY KEY,
-    code            text NOT NULL UNIQUE,                 -- receipt link: /bon/CODE
-    status          text NOT NULL CHECK (status IN ('pending', 'approved', 'rejected', 'cancelled', 'blocked')),
-    package         text NOT NULL CHECK (package IN ('day', 'evening', 'custom', 'block')),
-    starts_at       timestamp NOT NULL,
-    ends_at         timestamp NOT NULL,
-    busy_until      timestamp NOT NULL,                   -- ends_at + cleaning time
-    guests          integer NOT NULL DEFAULT 0,
-    standing        boolean NOT NULL DEFAULT false,       -- ceremony, guests standing (higher capacity)
-    event_type      text NOT NULL DEFAULT '',
-    client_name     text NOT NULL DEFAULT '',
-    client_phone    text NOT NULL DEFAULT '',
-    client_email    text NOT NULL DEFAULT '',
-    lang            text NOT NULL DEFAULT 'ro',
-    food            text NOT NULL DEFAULT 'own' CHECK (food IN ('own', 'catering', 'mixed')),
-    catering_guests integer NOT NULL DEFAULT 0,
-    preferences     text NOT NULL DEFAULT '',
+    id              BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    code            VARCHAR(9) NOT NULL UNIQUE,            -- receipt link: /bon/CODE
+    status          VARCHAR(10) NOT NULL,
+    package         VARCHAR(10) NOT NULL,
+    starts_at       DATETIME NOT NULL,
+    ends_at         DATETIME NOT NULL,
+    busy_until      DATETIME NOT NULL,                     -- ends_at + cleaning time
+    guests          INT NOT NULL DEFAULT 0,
+    standing        TINYINT(1) NOT NULL DEFAULT 0,         -- ceremony, guests standing (higher capacity)
+    event_type      VARCHAR(20) NOT NULL DEFAULT '',
+    client_name     VARCHAR(100) NOT NULL DEFAULT '',
+    client_phone    VARCHAR(40) NOT NULL DEFAULT '',
+    client_email    VARCHAR(120) NOT NULL DEFAULT '',
+    lang            VARCHAR(2) NOT NULL DEFAULT 'ro',
+    food            VARCHAR(10) NOT NULL DEFAULT 'own',
+    catering_guests INT NOT NULL DEFAULT 0,
+    preferences     TEXT NOT NULL DEFAULT '',
     -- money, whole lei
-    base_price      integer NOT NULL DEFAULT 0,
-    extra_minutes   integer NOT NULL DEFAULT 0,
-    extra_price     integer NOT NULL DEFAULT 0,
-    guests_price    integer NOT NULL DEFAULT 0,
-    discount        integer NOT NULL DEFAULT 0,
-    price_manual    boolean NOT NULL DEFAULT false,       -- admin typed the total by hand
-    total           integer NOT NULL DEFAULT 0,
-    advance         integer NOT NULL DEFAULT 0,
-    advance_paid    boolean NOT NULL DEFAULT false,
-    advance_method  text NOT NULL DEFAULT '',             -- bank | mia | card | cash
-    advance_paid_at timestamptz,
-    admin_notes     text NOT NULL DEFAULT '',
-    source          text NOT NULL DEFAULT 'site' CHECK (source IN ('site', 'admin')),
-    created_at      timestamptz NOT NULL DEFAULT now(),
-    updated_at      timestamptz NOT NULL DEFAULT now(),
-    decided_at      timestamptz,
-    decided_by      integer REFERENCES admins (id) ON DELETE SET NULL,
-    CHECK (ends_at > starts_at),
-    CHECK (busy_until >= ends_at)
-);
-
-CREATE INDEX IF NOT EXISTS bookings_starts ON bookings (starts_at);
-CREATE INDEX IF NOT EXISTS bookings_status ON bookings (status);
-
--- Two active bookings can never overlap (cleaning time included), even when two
--- people press "Send" in the same second. Pending requests hold their slot too.
-DO $$
-BEGIN
-    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'bookings_no_overlap') THEN
-        ALTER TABLE bookings ADD CONSTRAINT bookings_no_overlap
-            EXCLUDE USING gist (tsrange(starts_at, busy_until) WITH &&)
-            WHERE (status IN ('pending', 'approved', 'blocked'));
-    END IF;
-END $$;
+    base_price      INT NOT NULL DEFAULT 0,
+    extra_minutes   INT NOT NULL DEFAULT 0,
+    extra_price     INT NOT NULL DEFAULT 0,
+    guests_price    INT NOT NULL DEFAULT 0,
+    discount        INT NOT NULL DEFAULT 0,
+    price_manual    TINYINT(1) NOT NULL DEFAULT 0,         -- admin typed the total by hand
+    total           INT NOT NULL DEFAULT 0,
+    advance         INT NOT NULL DEFAULT 0,
+    advance_paid    TINYINT(1) NOT NULL DEFAULT 0,
+    advance_method  VARCHAR(10) NOT NULL DEFAULT '',       -- bank | mia | card | cash
+    advance_paid_at DATETIME NULL,
+    admin_notes     TEXT NOT NULL DEFAULT '',
+    source          VARCHAR(10) NOT NULL DEFAULT 'site',
+    created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    decided_at      DATETIME NULL,
+    decided_by      INT UNSIGNED NULL,
+    KEY bookings_starts (starts_at),
+    KEY bookings_status (status),
+    CONSTRAINT bookings_status_chk CHECK (status IN ('pending', 'approved', 'rejected', 'cancelled', 'blocked')),
+    CONSTRAINT bookings_package_chk CHECK (package IN ('day', 'evening', 'custom', 'block')),
+    CONSTRAINT bookings_food_chk CHECK (food IN ('own', 'catering', 'mixed')),
+    CONSTRAINT bookings_source_chk CHECK (source IN ('site', 'admin')),
+    CONSTRAINT bookings_times_chk CHECK (ends_at > starts_at AND busy_until >= ends_at),
+    CONSTRAINT bookings_decided_by_fk FOREIGN KEY (decided_by) REFERENCES admins (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

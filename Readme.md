@@ -6,7 +6,7 @@ Builds to plain static, pre-rendered files, so it runs on any shared host (Plesk
 
 - Business analysis (Instagram + Lovable prototype): [docs/ANALYSIS.md](docs/ANALYSIS.md)
 - **Google / Yandex setup:** [docs/SEO.md](docs/SEO.md)
-- **Booking system** (calendar, admin panel `/admin/`, receipts `/bon/CODE`, PostgreSQL + PHP): [docs/BOOKING.md](docs/BOOKING.md)
+- **Booking system** (calendar, admin panel `/admin/`, receipts `/bon/CODE`, MariaDB + PHP): [docs/BOOKING.md](docs/BOOKING.md)
 
 ## Pages
 
