@@ -2,7 +2,7 @@
 // Usage: copy .env.example to .env, fill in FTP_* values, then `npm run deploy`.
 //
 // Booking system: when DB_NAME is set, it also writes private/config.php (database password,
-// setup code, mail addresses) from .env and uploads it to FTP_PRIVATE_DIR — a folder NEXT TO the
+// site URL, mail addresses) from .env and uploads it to FTP_PRIVATE_DIR — a folder NEXT TO the
 // web root, so it can never be opened from a browser. Secrets never go into dist/ or the JS bundle.
 import { Client } from 'basic-ftp'
 import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
@@ -23,7 +23,6 @@ const {
   DB_NAME,
   DB_USER,
   DB_PASSWORD,
-  SETUP_TOKEN = '',
   SITE_URL = 'https://loftclub.md',
   MAIL_TO = 'events@loftclub.md',
   MAIL_FROM = 'no-reply@loftclub.md'
@@ -52,7 +51,6 @@ return [
         'user' => ${php(DB_USER)},
         'pass' => ${php(DB_PASSWORD)},
     ],
-    'setup_token' => ${php(SETUP_TOKEN)},
     'site_url'    => ${php(SITE_URL)},
     'mail' => [
         'to'   => ${php(MAIL_TO)},

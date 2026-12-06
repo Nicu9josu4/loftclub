@@ -26,21 +26,8 @@ const BOOKING_COLS = "id, code, status, package, guests, standing, event_type, c
 const ACTIVE = ['pending', 'approved', 'blocked']; // statuses that hold a time slot
 
 // ---------------------------------------------------------------- public actions
-if ($action === 'setup') {
-    // First run only: creates the tables and the first admin. Needs setup_token from private/config.php.
-    $token = (string)($in['token'] ?? '');
-    $expected = (string)(config()['setup_token'] ?? '');
-    if ($expected === '' || !hash_equals($expected, $token)) json_error('forbidden', 403);
-    run_schema();
-    if ((int)db()->query('SELECT COUNT(*) FROM admins')->fetchColumn() > 0) json_error('already_setup', 409);
-    $user = strtolower(clean($in['username'] ?? '', 40));
-    $pass = (string)($in['password'] ?? '');
-    if (!preg_match('/^[a-z0-9._-]{3,40}$/', $user) || mb_strlen($pass) < 10) json_error('validation', 422);
-    db()->prepare('INSERT INTO admins (username, name, password_hash) VALUES (?, ?, ?)')
-        ->execute([$user, clean($in['name'] ?? $user, 80), password_hash($pass, PASSWORD_DEFAULT)]);
-    json_out(['ok' => true]);
-}
-
+// There is no setup action: tables and admins are created in phpMyAdmin
+// with the SQL from `npm run admin-sql` (see docs/BOOKING.md).
 if ($action === 'login') {
     if (!rate_limit('login', 8, 900)) json_error('rate', 429);
     $q = db()->prepare('SELECT * FROM admins WHERE username = ?');

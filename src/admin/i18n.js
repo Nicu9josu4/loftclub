@@ -16,14 +16,6 @@ const D = {
   'login.bad': ['Utilizator sau parolă greșită.', 'Неверное имя или пароль.', 'Wrong username or password.'],
   'login.rate': ['Prea multe încercări. Așteaptă 15 minute.', 'Слишком много попыток. Подождите 15 минут.', 'Too many attempts. Wait 15 minutes.'],
 
-  'setup.title': ['Prima configurare', 'Первая настройка', 'First setup'],
-  'setup.text': ['Creează primul administrator. Codul de configurare se află în private/config.php (setup_token).', 'Создайте первого администратора. Код настройки — в private/config.php (setup_token).', 'Create the first admin. The setup code is in private/config.php (setup_token).'],
-  'setup.token': ['Cod de configurare', 'Код настройки', 'Setup code'],
-  'setup.name': ['Nume afișat', 'Отображаемое имя', 'Display name'],
-  'setup.go': ['Creează', 'Создать', 'Create'],
-  'setup.done': ['Gata. Acum intră cu utilizatorul creat.', 'Готово. Теперь войдите.', 'Done. Now sign in.'],
-  'setup.link': ['Prima configurare', 'Первая настройка', 'First setup'],
-
   'list.pending': ['În așteptare', 'Ожидают', 'Pending'],
   'list.upcoming': ['Următoare', 'Предстоящие', 'Upcoming'],
   'list.past': ['Trecute', 'Прошедшие', 'Past'],

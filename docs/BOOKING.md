@@ -62,7 +62,7 @@ Adminul poate adăuga și manual: rezervări primite la telefon / cash sau **blo
 
 1. Docker Desktop pornit. Baza: containerul `loftclub_mariadb` (MariaDB 10.6, port **3307**), utilizator `loftclub`,
    baza `loftclub_app`; parolele locale sunt în `private/mariadb-dev.txt`.
-2. `private/config.php` există deja local (parola bazei, `setup_token`, emailurile merg în `private/mail.log`).
+2. `private/config.php` există deja local (parola bazei; emailurile merg în `private/mail.log`).
 3. `npm run api` — PHP 8.2 în Docker pe portul 8081 (`docker/php/`).
 4. `npm run dev` — site-ul pe http://localhost:5174, `/api` merge automat la PHP.
 5. Admin: http://localhost:5174/admin/ — datele de intrare locale sunt în `private/dev-admin.txt`.
@@ -72,18 +72,20 @@ Adminul poate adăuga și manual: rezervări primite la telefon / cash sau **blo
 1. **Plesk → Databases → Add Database**: **MariaDB**, nume `loftclub_app`, *Related site* = loftclub.md,
    utilizator nou cu parolă generată (fără „access to all databases”).
 2. **Plesk → PHP Settings**: extensia `pdo_mysql` trebuie să fie activă (de obicei este).
-3. În `.env` (local, niciodată în git): `FTP_REMOTE_DIR=/httpdocs`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`,
-   `SETUP_TOKEN` (un cod lung la întâmplare).
-4. `npm run deploy` — urcă site-ul și generează `/private/config.php` lângă `httpdocs` (nu e accesibil din browser).
-5. Deschide https://loftclub.md/admin/ → **Prima configurare** → introdu `SETUP_TOKEN`, utilizatorul și parola.
-   Se creează tabelele și primul administrator. A doua oară nu mai funcționează (protecție).
-6. **Setări** în admin: completează datele firmei pentru bon; verifică prețurile.
-7. Fă o rezervare de test pe site și verifică emailul la events@loftclub.md.
+3. Datele bazei ajung la PHP fie prin variabile de mediu (vezi mai jos), fie prin `npm run deploy` cu
+   `FTP_REMOTE_DIR=/httpdocs`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` în `.env` (generează `/private/config.php`
+   lângă `httpdocs`, neaccesibil din browser).
+4. **Tabelele + primul admin**: local, `npm run admin-sql` → întreabă utilizatorul, numele și parola (minim 10 caractere)
+   și scrie `private/admin.sql` (tabelele + contul, parola doar criptată). Apoi Plesk → Databases → `loftclub_app` →
+   **phpMyAdmin** → **Import** → alege `private/admin.sql` → **Import**.
+   Încă un admin sau parolă uitată: rulezi din nou `npm run admin-sql` și imporți fișierul (tabelele existente nu se
+   ating; pentru un utilizator existent se schimbă numele și parola).
+5. Intră pe https://loftclub.md/admin/ → **Setări**: completează datele firmei pentru bon; verifică prețurile.
+6. Fă o rezervare de test pe site și verifică emailul la events@loftclub.md.
 
 **phpMyAdmin**: Plesk → Databases → `loftclub_app` → **phpMyAdmin**. Tabelele: `bookings` (rezervările),
 `admins`, `settings` (prețuri, program, datele firmei, ca JSON), `rate_events` (protecție anti-spam).
-Copie de rezervă: phpMyAdmin → **Export** → SQL. Dacă „Prima configurare” nu poate crea tabelele, le poți crea
-manual: phpMyAdmin → **Import** → fișierul `public/api/lib/schema.sql`, apoi „Prima configurare” doar creează adminul.
+Copie de rezervă: phpMyAdmin → **Export** → SQL. Ștergerea unui admin: rândul lui din tabelul `admins`.
 
 ### Varianta: datele bazei din variabile de mediu (fără `private/config.php`)
 
@@ -99,7 +101,6 @@ SetEnv DB_PORT 3306
 SetEnv DB_NAME numele_bazei
 SetEnv DB_USER utilizatorul_bazei
 SetEnv DB_PASSWORD parola_bazei
-SetEnv SETUP_TOKEN codul_de_configurare
 SetEnv SITE_URL https://loftclub.md
 SetEnv MAIL_TO events@loftclub.md
 SetEnv MAIL_FROM no-reply@loftclub.md
@@ -109,4 +110,4 @@ SetEnv MAIL_FROM no-reply@loftclub.md
 - Merge doar dacă PHP e rulat prin Apache (setarea implicită în Plesk). Dacă în *PHP Settings* e ales
   „FPM application served by nginx”, directivele Apache nu ajung la PHP — atunci folosiți `private/config.php`.
 - Parola nu poate conține spații în forma de mai sus; dacă are, puneți valoarea între ghilimele: `SetEnv DB_PASSWORD "a b"`.
-- Test: `https://loftclub.md/api/availability.php?from=2027-01-01&to=2027-02-01` → `{"ok":true,...}` (după „Prima configurare”).
+- Test: `https://loftclub.md/api/availability.php?from=2027-01-01&to=2027-02-01` → `{"ok":true,...}` (după importul tabelelor).

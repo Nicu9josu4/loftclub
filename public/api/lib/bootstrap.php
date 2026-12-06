@@ -47,7 +47,6 @@ function config(): array
     $map = [
         'DB_USER'     => ['db', 'user'],
         'DB_PASSWORD' => ['db', 'pass'],
-        'SETUP_TOKEN' => ['setup_token'],
         'SITE_URL'    => ['site_url'],
         'MAIL_TO'     => ['mail', 'to'],
         'MAIL_FROM'   => ['mail', 'from'],
@@ -167,15 +166,6 @@ function save_setting(string $key, $value): void
     db()->prepare('INSERT INTO settings (`key`, value) VALUES (?, ?)
                    ON DUPLICATE KEY UPDATE value = VALUES(value)')
         ->execute([$key, json_encode($value, JSON_UNESCAPED_UNICODE)]);
-}
-
-// Run lib/schema.sql (statements end with ";" at the end of a line)
-function run_schema(): void
-{
-    $sql = preg_replace('/^\s*--.*$/m', '', file_get_contents(__DIR__ . '/schema.sql'));
-    foreach (preg_split('/;\s*$/m', $sql) as $stmt) {
-        if (trim($stmt) !== '') db()->exec($stmt);
-    }
 }
 
 // MariaDB returns 0/1 and numbers; the browser expects real booleans and numbers
