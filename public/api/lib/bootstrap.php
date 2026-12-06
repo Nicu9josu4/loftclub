@@ -13,19 +13,64 @@ require_once __DIR__ . '/mailer.php';
 // private/config.php lives OUTSIDE the public web folder:
 //   server: /private/config.php next to /httpdocs  (uploaded by scripts/deploy-ftp.mjs)
 //   local:  <project>/private/config.php            (api/ is served from public/)
+//
+// Alternatively (or on top of it) the values can come from environment variables that PHP
+// can see, e.g. Plesk → Apache & nginx Settings → Additional Apache directives:
+//   SetEnv DB_NAME loftclub_app
+// Variables set in Plesk's Node.js section are NOT visible to PHP.
+// An environment variable that is set wins over the same value in config.php.
 function config(): array
 {
     static $cfg = null;
     if ($cfg !== null) return $cfg;
-    $candidates = array_filter([
+
+    $file = null;
+    foreach (array_filter([
         getenv('LOFTCLUB_CONFIG') ?: null,
         dirname(__DIR__, 3) . '/private/config.php',
         dirname(__DIR__, 4) . '/private/config.php',
-    ]);
-    foreach ($candidates as $file) {
-        if (is_file($file)) return $cfg = require $file;
+    ]) as $candidate) {
+        if (is_file($candidate)) {
+            $file = $candidate;
+            break;
+        }
     }
-    json_error('config', 500);
+    $c = $file ? require $file : [];
+    if (!is_array($c)) $c = [];
+
+    $dbName = env_value('DB_NAME');
+    if ($dbName !== null) {
+        $host = env_value('DB_HOST') ?? 'localhost';
+        $port = env_value('DB_PORT') ?? '5432';
+        $c['db']['dsn'] = "pgsql:host=$host;port=$port;dbname=$dbName";
+    }
+    $map = [
+        'DB_USER'     => ['db', 'user'],
+        'DB_PASSWORD' => ['db', 'pass'],
+        'SETUP_TOKEN' => ['setup_token'],
+        'SITE_URL'    => ['site_url'],
+        'MAIL_TO'     => ['mail', 'to'],
+        'MAIL_FROM'   => ['mail', 'from'],
+    ];
+    foreach ($map as $name => $path) {
+        $v = env_value($name);
+        if ($v === null) continue;
+        if (count($path) === 1) $c[$path[0]] = $v;
+        else $c[$path[0]][$path[1]] = $v;
+    }
+
+    if (empty($c['db']['dsn']) || !isset($c['db']['user'], $c['db']['pass'])) json_error('config', 500);
+    return $cfg = $c;
+}
+
+// Environment value from getenv() or $_SERVER. Apache adds a REDIRECT_ prefix to SetEnv
+// variables after an internal rewrite, so that form is checked too. Empty = not set.
+function env_value(string $name): ?string
+{
+    foreach ([getenv($name), $_SERVER[$name] ?? false, $_SERVER['REDIRECT_' . $name] ?? false, $_ENV[$name] ?? false] as $v) {
+        if (is_string($v) && $v !== '') return $v;
+    }
+    return null;
 }
 
 function db(): PDO

@@ -78,3 +78,29 @@ Adminul poate adăuga și manual: rezervări primite la telefon / cash sau **blo
    Se creează tabelele și primul administrator. A doua oară nu mai funcționează (protecție).
 6. **Setări** în admin: completează datele firmei pentru bon; verifică prețurile.
 7. Fă o rezervare de test pe site și verifică emailul la events@loftclub.md.
+
+### Varianta: datele bazei din variabile de mediu (fără `private/config.php`)
+
+PHP poate citi aceleași valori ca în `.env` direct din variabilele de mediu. Dacă o variabilă e setată, are prioritate
+față de `config.php`; dacă nu există nici variabile, nici `config.php`, API-ul răspunde `{"error":"config"}`.
+
+În Plesk: **Websites & Domains → loftclub.md → Apache & nginx Settings → Additional Apache directives**,
+în **ambele** câmpuri (HTTP și HTTPS):
+
+```apache
+SetEnv DB_HOST localhost
+SetEnv DB_PORT 5432
+SetEnv DB_NAME numele_bazei
+SetEnv DB_USER utilizatorul_bazei
+SetEnv DB_PASSWORD parola_bazei
+SetEnv SETUP_TOKEN codul_de_configurare
+SetEnv SITE_URL https://loftclub.md
+SetEnv MAIL_TO events@loftclub.md
+SetEnv MAIL_FROM no-reply@loftclub.md
+```
+
+- Variabilele din secțiunea **Node.js** a Plesk **nu** ajung la PHP — acolo nu au efect pentru rezervări.
+- Merge doar dacă PHP e rulat prin Apache (setarea implicită în Plesk). Dacă în *PHP Settings* e ales
+  „FPM application served by nginx”, directivele Apache nu ajung la PHP — atunci folosiți `private/config.php`.
+- Parola nu poate conține spații în forma de mai sus; dacă are, puneți valoarea între ghilimele: `SetEnv DB_PASSWORD "a b"`.
+- Test: `https://loftclub.md/api/availability.php?from=2027-01-01&to=2027-02-01` → `{"ok":true,...}` (după „Prima configurare”).
