@@ -124,7 +124,7 @@ for (const lang of locales) {
 // content hash) are always current. Lists every indexable page:
 //   https://loftclub.md/   (RO)   https://loftclub.md/ru/   https://loftclub.md/en/
 // Not listed on purpose: 404.html (noindex), the Google verification file,
-// /api/ and #section anchors (they are parts of a page, not pages).
+// /api/, /admin/, /bon/ (receipts) and #section anchors (they are parts of a page, not pages).
 // To add a new page later: add its route, pre-render it above and add it to SITEMAP_PAGES.
 // ---------------------------------------------------------------------------
 const SITEMAP_PAGES = locales.map((lang) => ({
@@ -180,6 +180,8 @@ writeFileSync(join(dist, 'robots.txt'), `# ${site.name} — ${siteUrl}
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /admin/
+Disallow: /bon/
 
 Sitemap: ${abs('/sitemap.xml')}
 `)

@@ -1,0 +1,71 @@
+import { ref } from 'vue'
+
+// Receipt texts (RO / RU / EN). The receipt opens in the client's language; they can switch.
+const D = {
+  title: ['Bon de rezervare', 'Чек бронирования', 'Booking receipt'],
+  code: ['Cod', 'Код', 'Code'],
+  'st.pending': ['Cerere în așteptarea confirmării', 'Заявка ожидает подтверждения', 'Request awaiting confirmation'],
+  'st.approved': ['Rezervare confirmată', 'Бронирование подтверждено', 'Booking confirmed'],
+  'st.rejected': ['Cerere respinsă', 'Заявка отклонена', 'Request declined'],
+  'st.cancelled': ['Rezervare anulată', 'Бронирование отменено', 'Booking cancelled'],
+  event: ['Evenimentul', 'Мероприятие', 'Event'],
+  date: ['Data', 'Дата', 'Date'],
+  time: ['Ora', 'Время', 'Time'],
+  package: ['Pachet', 'Пакет', 'Package'],
+  'pkg.day': ['Program de zi', 'Дневная программа', 'Day programme'],
+  'pkg.evening': ['Program de seară', 'Вечерняя программа', 'Evening programme'],
+  'pkg.custom': ['Program personalizat', 'Индивидуальная программа', 'Custom programme'],
+  type: ['Tip', 'Тип', 'Type'],
+  guests: ['Invitați', 'Гости', 'Guests'],
+  standing: ['în picioare', 'стоя', 'standing'],
+  food: ['Mâncare', 'Еда', 'Food'],
+  'food.own': ['Proprie', 'Своя', 'Own'],
+  'food.catering': ['Catering Loft Club', 'Кейтеринг Loft Club', 'Loft Club catering'],
+  'food.mixed': ['Proprie + catering', 'Своя + кейтеринг', 'Own + catering'],
+  people: ['{n} pers.', '{n} чел.', '{n} people'],
+  preferences: ['Preferințe', 'Пожелания', 'Preferences'],
+  client: ['Client', 'Клиент', 'Client'],
+  payment: ['Plata', 'Оплата', 'Payment'],
+  base: ['Închiriere 5h30', 'Аренда 5ч30', 'Rental 5h30'],
+  extra: ['Timp suplimentar ({h})', 'Доп. время ({h})', 'Extra time ({h})'],
+  extraGuests: ['Invitați suplimentari', 'Дополнительные гости', 'Extra guests'],
+  discount: ['Reducere', 'Скидка', 'Discount'],
+  total: ['Total', 'Итого', 'Total'],
+  advance: ['Avans', 'Предоплата', 'Deposit'],
+  'adv.paid': ['achitat', 'оплачено', 'paid'],
+  'adv.unpaid': ['de achitat', 'к оплате', 'to be paid'],
+  'adv.bank': ['transfer bancar', 'банковский перевод', 'bank transfer'],
+  'adv.mia': ['MIA', 'MIA', 'MIA'],
+  'adv.card': ['card', 'карта', 'card'],
+  'adv.cash': ['numerar', 'наличные', 'cash'],
+  rest: ['Rest de plată', 'Остаток к оплате', 'Balance due'],
+  catering: ['Cateringul se achită separat.', 'Кейтеринг оплачивается отдельно.', 'Catering is paid separately.'],
+  payTo: ['Date pentru plată', 'Реквизиты для оплаты', 'Payment details'],
+  'c.idno': ['IDNO', 'IDNO', 'IDNO'],
+  'c.bank': ['Banca', 'Банк', 'Bank'],
+  'c.iban': ['IBAN', 'IBAN', 'IBAN'],
+  'c.mia': ['MIA', 'MIA', 'MIA'],
+  pdf: ['Descarcă PDF', 'Скачать PDF', 'Download PDF'],
+  print: ['Printează', 'Печать', 'Print'],
+  issued: ['Emis', 'Создан', 'Issued'],
+  notFound: ['Bonul nu a fost găsit. Verifică linkul primit.', 'Чек не найден. Проверьте ссылку.', 'Receipt not found. Check the link you received.'],
+  error: ['Bonul nu s-a putut încărca. Încearcă din nou.', 'Не удалось загрузить чек. Попробуйте ещё раз.', 'The receipt could not load. Try again.'],
+  loading: ['Se încarcă…', 'Загрузка…', 'Loading…'],
+  'event.birthday': ['Zi de naștere', 'День рождения', 'Birthday'],
+  'event.christening': ['Cumetrie', 'Крестины', 'Christening'],
+  'event.anniversary': ['Aniversare', 'Юбилей', 'Anniversary'],
+  'event.wedding': ['Nuntă / logodnă', 'Свадьба / помолвка', 'Wedding / engagement'],
+  'event.ceremony': ['Ceremonie', 'Церемония', 'Ceremony'],
+  'event.corporate': ['Eveniment corporativ', 'Корпоратив', 'Corporate event'],
+  'event.private': ['Petrecere privată', 'Частная вечеринка', 'Private party'],
+  'event.other': ['Eveniment', 'Мероприятие', 'Event'],
+  nextDay: ['a doua zi', 'следующего дня', 'next day'],
+}
+
+export const langs = ['ro', 'ru', 'en']
+export const lang = ref('ro')
+
+export function t(key, params = {}) {
+  const s = D[key]?.[langs.indexOf(lang.value)] ?? D[key]?.[0] ?? key
+  return Object.entries(params).reduce((x, [k, v]) => x.replaceAll(`{${k}}`, v), s)
+}

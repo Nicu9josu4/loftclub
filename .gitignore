@@ -26,3 +26,6 @@ _legacy/dotnet/obj/
 # Logs
 npm-debug.log*
 *.log
+
+# Server secrets (generated from .env) and local mail log
+/private/

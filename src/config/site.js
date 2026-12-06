@@ -15,8 +15,6 @@ export const site = {
     instagram: 'https://www.instagram.com/loftclub.md/',
     telegram: 'https://t.me/loftclubmd'
   },
-  // Cal.com booking calendar (same as the Lovable version)
-  calLink: 'iojo-ucexe7',
   // Pricing was present in the Lovable source but hidden on the live site.
   // Set to true once the prices are confirmed.
   showPricing: false,
