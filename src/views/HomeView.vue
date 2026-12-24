@@ -9,6 +9,7 @@ import BookingSection from '@/components/BookingSection.vue'
 import PricingSection from '@/components/PricingSection.vue'
 import ReviewsSection from '@/components/ReviewsSection.vue'
 import AboutSection from '@/components/AboutSection.vue'
+import RulesSection from '@/components/RulesSection.vue'
 import FaqSection from '@/components/FaqSection.vue'
 import ContactSection from '@/components/ContactSection.vue'
 
@@ -24,6 +25,7 @@ useReveal()
   <PricingSection v-if="site.showPricing" />
   <ReviewsSection />
   <AboutSection />
+  <RulesSection />
   <FaqSection />
   <ContactSection />
 </template>

@@ -5,7 +5,7 @@ import BrandLogo from '@/components/BrandLogo.vue'
 
 const { t } = useI18n()
 const year = new Date().getFullYear()
-const links = ['spaces', 'gallery', 'faq', 'about']
+const links = ['spaces', 'gallery', 'rules', 'faq', 'about']
 </script>
 
 <template>

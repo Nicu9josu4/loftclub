@@ -20,7 +20,9 @@ export function createAppRouter() {
     routes,
     scrollBehavior(to, from, saved) {
       if (saved) return saved
-      if (to.hash) return { el: to.hash, behavior: 'smooth', top: 80 }
+      // Opening a shared link (/#rules) jumps straight there: a smooth scroll would miss the
+      // section when content above it (the calendar) is still loading
+      if (to.hash) return { el: to.hash, behavior: from.matched.length ? 'smooth' : 'instant', top: 80 }
       // Switching language on the home page keeps your place on the page
       if (to.meta.home && from.meta?.home) return false
       return { top: 0 }
