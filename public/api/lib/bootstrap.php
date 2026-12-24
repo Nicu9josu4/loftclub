@@ -16,7 +16,7 @@ require_once __DIR__ . '/mailer.php';
 //
 // Alternatively (or on top of it) the values can come from environment variables that PHP
 // can see, e.g. Plesk → Apache & nginx Settings → Additional Apache directives:
-//   SetEnv DB_NAME loftclub_app
+//   SetEnv DB_NAME loftclub_
 // Variables set in Plesk's Node.js section are NOT visible to PHP.
 // An environment variable that is set wins over the same value in config.php.
 function config(): array

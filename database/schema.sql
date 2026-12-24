@@ -1,7 +1,6 @@
 -- Loft Club bookings — MariaDB / MySQL schema (idempotent: safe to run again).
--- Applied by api/admin.php?action=setup (first run) or by hand in Plesk → Databases → phpMyAdmin → Import.
+-- Used by `npm run admin-sql` (scripts/admin-sql.mjs); applied in Plesk → Databases → phpMyAdmin → Import.
 -- Needs MariaDB 10.5+ (or MySQL 8). Times are local Chișinău time (DATETIME, no time zone).
--- Statements are separated by ";" at the end of a line (the setup action splits on that).
 
 CREATE TABLE IF NOT EXISTS settings (
     `key`      VARCHAR(64) NOT NULL PRIMARY KEY,

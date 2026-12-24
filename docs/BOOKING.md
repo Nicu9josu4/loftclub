@@ -69,21 +69,23 @@ Adminul poate adăuga și manual: rezervări primite la telefon / cash sau **blo
 
 ## Punere în funcțiune pe host.md (Plesk)
 
-1. **Plesk → Databases → Add Database**: **MariaDB**, nume `loftclub_app`, *Related site* = loftclub.md,
+1. **Plesk → Databases → Add Database**: **MariaDB**, nume `loftclub_`, *Related site* = loftclub.md,
    utilizator nou cu parolă generată (fără „access to all databases”).
 2. **Plesk → PHP Settings**: extensia `pdo_mysql` trebuie să fie activă (de obicei este).
 3. Datele bazei ajung la PHP fie prin variabile de mediu (vezi mai jos), fie prin `npm run deploy` cu
    `FTP_REMOTE_DIR=/httpdocs`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` în `.env` (generează `/private/config.php`
    lângă `httpdocs`, neaccesibil din browser).
 4. **Tabelele + primul admin**: local, `npm run admin-sql` → întreabă utilizatorul, numele și parola (minim 10 caractere)
-   și scrie `private/admin.sql` (tabelele + contul, parola doar criptată). Apoi Plesk → Databases → `loftclub_app` →
+   și scrie `private/admin.sql` (tabelele + contul, parola doar criptată). Apoi Plesk → Databases → `loftclub_` →
    **phpMyAdmin** → **Import** → alege `private/admin.sql` → **Import**.
    Încă un admin sau parolă uitată: rulezi din nou `npm run admin-sql` și imporți fișierul (tabelele existente nu se
    ating; pentru un utilizator existent se schimbă numele și parola).
 5. Intră pe https://loftclub.md/admin/ → **Setări**: completează datele firmei pentru bon; verifică prețurile.
 6. Fă o rezervare de test pe site și verifică emailul la events@loftclub.md.
+7. **Node.js** din Plesk rămâne activat (pagina lui *Deployment* face instalarea și build-ul la fiecare push), iar **.NET Core** rămâne
+   dezactivat. Adresele care nu sunt fișiere (`/bon/COD`, `/ru`, 404) le servește `app.js` din rădăcina proiectului.
 
-**phpMyAdmin**: Plesk → Databases → `loftclub_app` → **phpMyAdmin**. Tabelele: `bookings` (rezervările),
+**phpMyAdmin**: Plesk → Databases → `loftclub_` → **phpMyAdmin**. Tabelele: `bookings` (rezervările),
 `admins`, `settings` (prețuri, program, datele firmei, ca JSON), `rate_events` (protecție anti-spam).
 Copie de rezervă: phpMyAdmin → **Export** → SQL. Ștergerea unui admin: rândul lui din tabelul `admins`.
 
