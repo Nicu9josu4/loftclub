@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from '@/i18n'
+import { winter } from '@/winter/useWinter'
 import loftFeast from '@/assets/images/venue/loft-feast-table.jpg'
 import sequinWall from '@/assets/images/venue/sequin-photo-wall.jpg'
 import whiteLinen from '@/assets/images/venue/panoramic-white-linen.jpg'
@@ -69,6 +70,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
         >
           <img :src="m.src" :alt="t(`photo.${m.id}`)" loading="lazy" />
           <span v-if="m.video" class="tile__play" aria-hidden="true">▶</span>
+          <span v-if="winter" class="frost" aria-hidden="true" />
         </button>
       </TransitionGroup>
     </div>
@@ -83,7 +85,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
             autoplay muted loop playsinline controls
             @click.stop
           />
-          <img v-else :src="lightbox.src" :alt="t(`photo.${lightbox.id}`)" />
+          <span v-else class="lightbox__photo">
+            <img :src="lightbox.src" :alt="t(`photo.${lightbox.id}`)" />
+            <span v-if="winter" class="frost frost--melt" aria-hidden="true" />
+          </span>
           <button class="lightbox__close" aria-label="Close">✕</button>
         </div>
       </Transition>
@@ -107,6 +112,14 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 .tile--video:hover .tile__play { transform: translate(-50%, -50%) scale(1.08); background: rgb(196 167 125 / .85); color: #171717; }
 .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
 .tile:hover img { transform: scale(1.05); }
+/* Winter: frosted corners that melt on hover and when a photo is opened */
+.frost { position: absolute; inset: 0; pointer-events: none; background: var(--frost, none) center / 100% 100% no-repeat; transition: opacity .9s ease, transform 1.2s ease, filter .9s ease; }
+@media (hover: hover) { .tile:hover .frost { opacity: 0; transform: scale(1.12); filter: blur(5px); } }
+.lightbox__photo { position: relative; display: grid; overflow: hidden; border-radius: var(--radius); }
+.frost--melt { animation: frost-melt 2.4s ease .3s both; }
+@keyframes frost-melt { to { opacity: 0; transform: scale(1.18); filter: blur(7px); } }
+@media (prefers-reduced-motion: reduce) { .frost { transform: none !important; } .frost--melt { animation-name: frost-fade; } }
+@keyframes frost-fade { to { opacity: 0; } }
 .grid-enter-active, .grid-leave-active { transition: opacity .3s; }
 .grid-enter-from, .grid-leave-to { opacity: 0; }
 .lightbox { position: fixed; inset: 0; z-index: 100; background: oklch(5% 0 0 / .92); display: grid; place-items: center; padding: 24px; cursor: zoom-out; color: #fff; }

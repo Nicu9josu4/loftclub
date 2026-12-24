@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import { useI18n, localePath, rememberLocale } from '@/i18n'
 import { useTheme } from '@/composables/useTheme'
 import { site } from '@/config/site'
+import SnowCap from '@/winter/SnowCap.vue'
 import BrandLogo from '@/components/BrandLogo.vue'
 
 const { t, locale, locales } = useI18n()
@@ -73,7 +74,9 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
             <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" />
           </svg>
         </button>
-        <RouterLink :to="$lp('#booking')" class="btn btn--primary header__cta">{{ t('cta.book') }} →</RouterLink>
+        <SnowCap class="header__cta-wrap">
+          <RouterLink :to="$lp('#booking')" class="btn btn--primary header__cta">{{ t('cta.book') }} →</RouterLink>
+        </SnowCap>
         <button class="burger" :aria-expanded="open" aria-label="Open menu" @click="open = !open">
           <span /><span />
         </button>
@@ -113,7 +116,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 
 @media (max-width: 960px) {
   .burger { display: flex; }
-  .header__cta { display: none; }
+  .header__cta-wrap { display: none; }
   .nav {
     position: fixed; top: var(--header-h); left: 0; right: 0;
     flex-direction: column; gap: 0; background: var(--background); border-bottom: 1px solid var(--border);

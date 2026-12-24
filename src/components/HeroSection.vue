@@ -1,6 +1,8 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useI18n } from '@/i18n'
+import { winter, snowing, toggleSnow } from '@/winter/useWinter'
+import SnowCap from '@/winter/SnowCap.vue'
 import heroImg from '@/assets/images/venue/panoramic-catering-table.jpg'
 import videoWide from '@/assets/videos/loft-lights-wide.mp4'
 import videoTall from '@/assets/videos/loft-lights.mp4'
@@ -47,9 +49,21 @@ const stats = [
       </h1>
       <p>{{ t('hero.sub') }}</p>
       <div class="hero__cta">
-        <RouterLink :to="$lp('#booking')" class="btn btn--primary">{{ t('cta.book') }} →</RouterLink>
+        <SnowCap>
+          <RouterLink :to="$lp('#booking')" class="btn btn--primary">{{ t('cta.book') }} →</RouterLink>
+        </SnowCap>
         <RouterLink :to="$lp('#spaces')" class="btn btn--ghost">▷ {{ t('cta.explore') }}</RouterLink>
       </div>
+    </div>
+    <!-- seasonal message + switch for the snow (winter only) -->
+    <div v-if="winter" class="container hero__winter">
+      <RouterLink :to="$lp('#booking')" class="winter-note">{{ t('winter.note') }} →</RouterLink>
+      <button type="button" class="winter-toggle" :aria-label="t(snowing ? 'winter.stop' : 'winter.start')" :title="t(snowing ? 'winter.stop' : 'winter.start')" @click="toggleSnow">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5M3.5 10.6 7 9.6l-.9-3.4M20.5 13.4l-3.5 1 .9 3.4M20.5 10.6 17 9.6l.9-3.4M3.5 13.4l3.5 1-.9 3.4" />
+          <path v-if="!snowing" d="M3 3l18 18" stroke-width="2.2" />
+        </svg>
+      </button>
     </div>
   </section>
 
@@ -81,6 +95,13 @@ const stats = [
 .hero h1 { font-size: clamp(2.9rem, 7vw, 6rem); max-width: 14ch; margin: 24px 0; }
 .hero p { max-width: 520px; color: var(--muted-foreground); font-size: 1.05rem; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
+
+/* Sits in the free space at the bottom of the hero, so nothing moves when it appears */
+.hero__winter { position: absolute; left: 0; right: 0; bottom: 20px; display: flex; align-items: center; gap: 10px; }
+.winter-note, .winter-toggle { border: 1px solid rgb(196 167 125 / .45); border-radius: 999px; background: rgb(23 23 23 / .55); backdrop-filter: blur(8px); transition: border-color .2s, color .2s; }
+.winter-note { padding: 8px 16px; font-size: 13px; line-height: 1.4; }
+.winter-toggle { flex: none; width: 36px; height: 36px; display: grid; place-items: center; color: var(--accent-text); }
+.winter-note:hover, .winter-toggle:hover { border-color: var(--gold); color: var(--accent-text); }
 
 .stats { border-block: 1px solid var(--border); }
 .stats__grid { display: grid; grid-template-columns: repeat(4, 1fr); }

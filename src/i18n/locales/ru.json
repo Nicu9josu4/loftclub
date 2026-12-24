@@ -296,5 +296,8 @@
   "rules.closing.text": "Отправьте страницу гостям перед праздником.",
   "rules.share": "Отправить гостям",
   "rules.share.copied": "Ссылка скопирована",
-  "rules.share.text": "Прочитайте перед праздником в Loft Club:"
+  "rules.share.text": "Прочитайте перед праздником в Loft Club:",
+  "winter.note": "Зимние праздники: свободные даты",
+  "winter.stop": "Остановить снег",
+  "winter.start": "Включить снег"
 }

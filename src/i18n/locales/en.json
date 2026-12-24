@@ -296,5 +296,8 @@
   "rules.closing.text": "Send this page to your guests before the party.",
   "rules.share": "Send to guests",
   "rules.share.copied": "Link copied",
-  "rules.share.text": "Please read before the party at Loft Club:"
+  "rules.share.text": "Please read before the party at Loft Club:",
+  "winter.note": "Winter parties: see available dates",
+  "winter.stop": "Stop the snow",
+  "winter.start": "Start the snow"
 }

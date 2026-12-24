@@ -211,6 +211,10 @@ em, .text-metal {
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
 .reveal.is-visible { opacity: 1; transform: none; }
 
+/* Winter: page content stays above the falling snow (src/winter/WinterLayer.vue) */
+.is-winter main .container, .is-winter .footer .container { z-index: 2; }
+.is-winter main .container:not(.hero__winter), .is-winter .footer .container { position: relative; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }

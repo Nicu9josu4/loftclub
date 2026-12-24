@@ -296,5 +296,8 @@
   "rules.closing.text": "Trimite pagina invitaților tăi înainte de petrecere.",
   "rules.share": "Trimite invitaților",
   "rules.share.copied": "Link copiat",
-  "rules.share.text": "De citit înainte de petrecerea la Loft Club:"
+  "rules.share.text": "De citit înainte de petrecerea la Loft Club:",
+  "winter.note": "Petreceri de iarnă: vezi datele libere",
+  "winter.stop": "Oprește ninsoarea",
+  "winter.start": "Pornește ninsoarea"
 }

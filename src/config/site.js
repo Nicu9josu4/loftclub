@@ -19,6 +19,10 @@ export const site = {
   // Set to true once the prices are confirmed.
   showPricing: false,
 
+  // Winter decorations: snow, garland, frost. They switch on and off by themselves
+  // (dates as MM-DD). enabled: false hides them. Preview any time with ?iarna=1.
+  winter: { enabled: true, from: '12-01', to: '02-29' },
+
   // Search engines — paste only the code (the `content` value) each service gives you.
   //   Google Search Console → Add property → "HTML tag" method
   //   Yandex Webmaster      → Add site     → "Meta tag" method
