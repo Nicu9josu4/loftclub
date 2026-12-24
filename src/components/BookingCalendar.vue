@@ -230,10 +230,13 @@ const steps = ['day', 'time', 'details']
 
 <template>
   <div class="bk card">
-    <!-- step pills -->
+    <!-- progress: only shows the current step, not clickable -->
     <ol class="bk__steps" :aria-label="t('book.availability')">
-      <li v-for="(s, i) in steps" :key="s" :class="{ on: step === s, done: steps.indexOf(step) > i || step === 'done' }">
-        <span>{{ i + 1 }}</span>{{ t('bk.step.' + s) }}
+      <li
+        v-for="(s, i) in steps" :key="s" :class="{ on: step === s, done: steps.indexOf(step) > i || step === 'done' }"
+        :aria-current="step === s ? 'step' : null"
+      >
+        <i>{{ steps.indexOf(step) > i || step === 'done' ? '✓' : i + 1 }}</i>{{ t('bk.step.' + s) }}
       </li>
     </ol>
 
@@ -392,11 +395,13 @@ const steps = ['day', 'time', 'details']
 
 <style scoped>
 .bk { padding: clamp(20px, 3vw, 32px); }
-.bk__steps { list-style: none; display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
-.bk__steps li { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border: 1px solid var(--border); border-radius: 999px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-foreground); }
-.bk__steps li span { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--secondary); font-size: 11px; letter-spacing: 0; }
-.bk__steps li.on { border-color: var(--gold); color: var(--foreground); }
-.bk__steps li.on span, .bk__steps li.done span { background: var(--accent); color: var(--on-accent); }
+.bk__steps { list-style: none; display: flex; align-items: center; flex-wrap: wrap; row-gap: 8px; margin-bottom: 24px; cursor: default; user-select: none; }
+.bk__steps li { display: inline-flex; align-items: center; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-foreground); }
+.bk__steps li + li::before { content: ''; width: clamp(10px, 2.5vw, 28px); height: 1px; margin: 0 clamp(6px, 1.2vw, 12px); background: var(--border); }
+.bk__steps i { width: 24px; height: 24px; margin-right: 8px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--border); font-size: 11px; font-style: normal; letter-spacing: 0; }
+.bk__steps li.done i { border-color: var(--gold); color: var(--gold); }
+.bk__steps li.on { color: var(--foreground); font-weight: 600; }
+.bk__steps li.on i { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
 .bk__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
 
